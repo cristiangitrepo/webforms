@@ -6,7 +6,7 @@
 */
 
 /**
- *   Funcion sumarDosNumeros()
+ *   @description Suma dos números y devuelve el resultado como texto.
  *
  *   Pide 2 números al usuario y devuelve un texto con la suma de ambos
  *

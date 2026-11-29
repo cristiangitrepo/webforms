@@ -1,80 +1,144 @@
 @charset "UTF-8";
 
-/* :root { */
-/* --h-menu: 3.5rem; */
-/* --h-menu-items: var(--h-logo-header); */
+/* ==========================================================================
+   MENU PRINCIPAL  ·  nav.principal  ·  menu2.css
+   ==========================================================================
 
-/* --padding-body-m: 7.5vw; */
-/* --breakpoint-menu: 600px; */
-/* } */
+   ESTRUCTURA HTML ESPERADA
+   ------------------------
+   <nav class="principal">
+       <h2 class="pechado">…</h2>
+       <input id="icon-menu" type="checkbox" />
+       <label for="icon-menu" class="icon-menu">Menú</label>
+       <ul>                                  ← Nivel 1 (barra)
+           <li><a>…</a>
+               <ul>                          ← Nivel 2 (desplegable)
+                   <li><a>…</a>
+                       <ul>                  ← Nivel 3 (submenú lateral)
+                           <li><a>…</a></li>
+                       </ul>
+                   </li>
+               </ul>
+           </li>
+       </ul>
+   </nav>
 
-/* ================ Móvil (base) ================ */
-/* 
-    --- Maquetación de las listas y enlaces  ---
-        unchecked: menu closed
-*/
+   FUNCIONAMIENTO
+   --------------
+   · Móvil (base): el menú está cerrado; el checkbox #icon-menu lo abre
+     con :checked. Los submenús se muestran anidados, con sangría.
+   · Escritorio (≥ 600px): barra horizontal. Nivel 2 se despliega debajo y
+     nivel 3 a la derecha, con :hover (solo dispositivos con hover real)
+     y con :focus-within (teclado).
+   · Nota: las custom properties no funcionan dentro de @media, por eso el
+     breakpoint (600px) está escrito a mano. Si lo cambias, cámbialo en
+     el único @media de este archivo.
 
-/* La lista del menú cerrada por defecto */
+   ÍNDICE
+   ------
+   0. Variables nuevas de este archivo
+   1. Base / móvil
+      1.1 Listas y enlaces
+      1.2 Botón hamburguesa (input + label)
+      1.3 Nivel 1 (lista principal)
+      1.4 Separadores entre ítems
+      1.5 Nivel 2
+      1.6 Nivel 3
+   2. Escritorio (≥ 600px)
+      2.1 Barra horizontal
+      2.2 Nivel 2 (desplegable)
+      2.3 Nivel 3 (submenú lateral)
+   3. Utilidades de accesibilidad
+
+   VARIABLES QUE DEBEN VENIR DEL TEMA
+   ----------------------------------
+   --h-menu, --h-menu-items, --bg-menu-nav, --box-shadow-menu,
+   --bg-menu-ul-rwd, --bg-submenu-rwd, --bg-submenu,
+   --bg-menu-item--hover, --bg-menu-label, --bg-menu-label--checked,
+   --color-menu-item, --color-menu-item--hover,
+   --color-menu-item-rwd, --color-menu-item-rwd--hover,
+   --color-menu-label, --color-menu-label--checked,
+   --color-submenu-item, --color-submenu-item--hover,
+   --color-outline-offset, --border-color-menu-item
+   ========================================================================== */
+
+/* ==========================================================================
+   0. VARIABLES NUEVAS
+      Tercer nivel en tonos de #AA3C39.
+      Cambia --accent-submenu y todo el nivel 3 se recalcula.
+   ========================================================================== */
+:root {
+    --accent-submenu: #aa3c39;
+
+    /* Normal: variante oscura del acento */
+    --bg-subsubmenu: color-mix(in srgb, var(--accent-submenu) 70%, black);
+    /* Hover / foco: el acento tal cual */
+    --bg-subsubmenu--hover: var(--accent-submenu);
+
+    /* Texto sobre rojo (contraste AA con ambos fondos) */
+    --color-subsubmenu-item: #fff;
+    --color-subsubmenu-item--hover: #fff;
+
+    /* Altura mínima táctil (≥ 44px) si el tema no la define */
+    --h-menu-items: 2.75rem;
+}
+
+/* ==========================================================================
+   1. BASE / MÓVIL
+   ========================================================================== */
 nav.principal {
-    /* Todas las listas */
+    background-color: var(--bg-menu-nav);
+    box-shadow: var(--box-shadow-menu);
+
+    /* El menú nunca es más ancho que su contenedor */
+    max-width: 100%;
+
+    /* box-sizing: padding y borde se incluyen en el width, así que
+       width: 100% + padding ya no desborda al padre */
+    &,
+    & *,
+    & *::before,
+    & *::after {
+        box-sizing: border-box;
+    }
+
+    /* ---------- 1.1 Listas y enlaces ---------- */
+
     & ul {
         margin: 0;
-        paddin: 0;
+        padding: 0; /* antes: "paddin" (errata) */
         list-style: none;
+        /* Con width: auto el margin-left se resta del ancho disponible
+           (con width: 100% se sumaría y desbordaría) */
+        width: auto;
     }
 
-    /* Lista cerrada por defecto; con scroll si no cabe */
-    & > ul {
-        /* padding: var(--padding-body-m);
-        padding-top: calc(var(--padding-body-m) * 2 / 3);
-        padding-bottom: calc(var(--padding-body-m) * 2 / 3); */
-
-        /* Scroll menu */
-        max-height: calc(100vh - var(--h-menu));
-        max-height: calc(100dvh - var(--h-menu));
-        overflow-y: auto;
-        /* Impide scroll del fondo */
-        overscroll-behavior: contain;
-
-        & > li > ul {
-            margin-left: 4em;
-            border-radius: 5px;
-        }
-    }
-
-    a {
-        display: block;
-        /* objetivo táctil ≥ 44px */
+    & a {
+        /* Móvil: el texto puede partirse en varias líneas (evita el
+           desbordamiento horizontal en pantallas de ~360px) */
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        max-width: 100%;
+        /* Objetivo táctil ≥ 44px */
         min-height: var(--h-menu-items);
-        line-height: var(--h-menu);
+        line-height: 1.3;
         padding: 0.75em 1em;
-
-        /* width: 100%; */
-        /* height: 100%; */
         text-decoration: none;
-        white-space: nowrap;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        color: var(--color-menu-item-rwd);
 
         &:focus-visible {
             outline: 3px solid;
             outline-offset: -3px;
         }
     }
-}
 
-/* 
-    --- La botonera del menú con input + label  ---
-        Menú cerrado el inicio 
-*/
+    /* ---------- 1.2 Botón hamburguesa (input + label) ---------- */
 
-nav.principal {
-    /* 
-        Ocultamiento accesible: 
-        el checkbox sigue siendo enfocable 
-        pulsando el <label> 
-        con ratón o barra espaciadora
-    */
-
-    /* nav.principal > input  */
+    /* Checkbox oculto de forma accesible: sigue siendo enfocable
+       pulsando el <label> con ratón o con la barra espaciadora */
     & #icon-menu {
         position: absolute;
         width: 1px;
@@ -82,147 +146,93 @@ nav.principal {
         overflow: hidden;
         clip-path: inset(50%);
 
-        /* nav.principal > label */
+        /* Label = botón */
         & + label {
             display: block;
             line-height: var(--h-menu);
             text-align: center;
-
             cursor: pointer;
+            background-color: var(--bg-menu-label);
+            color: var(--color-menu-label);
 
-            /* 
-                Icon tipo menú hamburguesa
-                3 lineas horizontales indicador de Menú Cerrado 
-                content: "☰" ó "&#9776;" o "\2630"
-            */
+            /* Icono ☰ (menú cerrado) */
             &::before {
-                content: "☰";
+                content: "☰"; /* o "\2630" */
                 display: inline-block;
-                /* El doble de ancho para dejar espacio hasta el label */
-                width: 2em;
+                width: 2em; /* separa el icono del texto */
                 height: 100%;
-                /* Aspecto en negrita */
                 font-weight: 500;
                 -webkit-text-stroke: 1px currentColor;
             }
         }
 
-        /*
-            :focus-visible se activa cuando el elemento tiene el foco 
-            y el navegador considera que hay que mostrarlo, normalmente al navegar con Tab. 
-            Al hacer clic con el ratón no se activa, así se muestra a quien no usa teclado.
-        */
+        /* Anillo de foco solo con teclado */
         &:focus-visible + label {
             outline: 3px solid var(--color-outline-offset);
             outline-offset: -3px;
         }
-    }
-}
 
-/*
-    --- El mecanismo básico: :checked ---
-*/
+        /* Estado abierto: icono ✘ y colores propios */
+        &:checked + label {
+            background-color: var(--bg-menu-label--checked);
+            color: var(--color-menu-label--checked);
 
-nav.principal {
-    /* Menú cerrado al cargar y al unchecked */
-    & > ul {
-        display: none;
-    }
-
-    & #icon-menu {
-        &:checked {
-            & + label {
-                /*
-                    Botón close (check para cerrar)
-                    content: "✘" ó 'U+2718' ó "\2718" 
-                */
-                &::before {
-                    content: "✘";
-                }
+            &::before {
+                content: "✘"; /* o "\2718" */
             }
         }
 
-        /* Menú abierto al checked */
+        /* Muestra la lista al marcar el checkbox */
         &:checked ~ ul {
             display: block;
         }
     }
-}
 
-/* 
-    --- Los colores  ---
-        :| un | checked
-*/
-
-nav.principal {
-    background-color: var(--bg-menu-nav);
-    box-shadow: var(--box-shadow-menu);
-
-    a {
-        color: var(--color-menu-item-rwd);
-    }
+    /* ---------- 1.3 Nivel 1 (lista principal) ---------- */
 
     & > ul {
+        display: none; /* cerrada por defecto */
+        max-width: 100%; /* solo el nivel 1: en los submenús absolutos el % se
+                            calcularía sobre el li padre y los encogería */
         background-color: var(--bg-menu-ul-rwd);
 
-        & > li {
-            & ul {
-                background-color: var(--bg-submenu-rwd);
-            }
-        }
+        /* Con scroll si no cabe en pantalla */
+        max-height: calc(100vh - var(--h-menu)); /* fallback */
+        max-height: calc(100dvh - var(--h-menu));
+        overflow-y: auto;
+        overflow-x: hidden; /* nunca scroll horizontal en móvil */
+        overscroll-behavior: contain; /* impide el scroll del fondo */
 
-        li {
+        /* Estados de cualquier ítem de la lista */
+        & li {
             &:focus-within > a {
                 color: var(--color-menu-item-rwd--hover);
             }
 
+            /* :active da respuesta al toque sin que quede "pegado" */
             &:active,
-            &:focus-visible {
+            &:focus-within {
                 background-color: var(--bg-menu-item--hover);
-                color: var(--color-menu-item--hover);
             }
 
-            /* 
-                Aplica :hover solo en dispositivos que realmente lo tienen, 
-                Usa :active para dar respuesta al toque sin que quede pegado: 
-            */
+            /* :hover solo en dispositivos que realmente lo tienen */
             @media (hover: hover) {
                 &:hover {
                     background-color: var(--bg-menu-item--hover);
                     color: var(--color-menu-item--hover);
+
+                    & > a {
+                        color: var(--color-menu-item-rwd--hover);
+                    }
                 }
             }
         }
-    }
 
-    & #icon-menu {
-        & + label {
-            /* Icon menu close. Por defecto el menú está cerrado */
-            background-color: var(--bg-menu-label);
-            color: var(--color-menu-label);
-        }
-
-        /* Menú abierto al checked */
-        &:checked {
-            & + label {
-                background-color: var(--bg-menu-label--checked);
-                color: var(--color-menu-label--checked);
-            }
-        }
-
-        &:checked ~ ul {
-            /* display: block; */
-        }
-    }
-}
-
-/* border-bottom linear-gradient */
-
-nav.principal {
-    & > ul {
+        /* ---------- 1.4 Separadores entre ítems ---------- */
+        /* Línea inferior con degradado (niveles 1 y 2) */
         & > li,
         & > li > ul > li {
-            position: relative;
+            position: relative; /* referencia para ::before y submenús */
 
             &::before {
                 content: "";
@@ -238,16 +248,77 @@ nav.principal {
                 content: none;
             }
         }
-        & > li > ul > li {
-            a:not(.no-border) {
-                background-image: linear-gradient(var(--color-submenu-item--hover), var(--color-submenu-item--hover));
+
+        /* Todos los submenús (niveles 2 y 3) */
+        & > li ul {
+            background-color: var(--bg-submenu-rwd);
+        }
+
+        /* ---------- 1.5 Nivel 2 ---------- */
+        & > li > ul {
+            margin-left: 1.5rem; /* sangría en móvil (en rem: no se acumula) */
+            border-radius: 5px;
+
+            /* Subrayado animado en los enlaces (niveles 2 y 3).
+               Se excluyen los que lleven la clase .no-border */
+            & a:not(.no-border) {
+                --underline-color: var(--color-submenu-item--hover);
+
+                background-image: linear-gradient(var(--underline-color), var(--underline-color));
+                background-repeat: no-repeat;
+                background-position: center bottom;
+                background-size: 0 2px;
+                transition: background-size 0.3s ease-out;
+
                 &:focus-visible {
                     color: var(--color-submenu-item--hover);
                     background-size: 100% 2px;
                 }
+
                 @media (hover: hover) {
                     &:hover {
                         color: var(--color-submenu-item--hover);
+                        background-size: 100% 2px;
+                    }
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                    transition: none;
+                }
+            }
+
+            /* ---------- 1.6 Nivel 3 (tonos de #AA3C39) ---------- */
+            & > li > ul {
+                margin-left: 1rem; /* sangría extra respecto al nivel 2 */
+                /* Ancho del ítem con más texto (padding incluido), sin pasar
+                   nunca del espacio disponible en el nivel 2 */
+                width: fit-content;
+                max-width: calc(100% - 1rem);
+                background-color: var(--bg-subsubmenu);
+                --underline-color: var(--color-subsubmenu-item--hover);
+
+                & li > a {
+                    color: var(--color-subsubmenu-item);
+                }
+
+                & li {
+                    &:active,
+                    &:focus-within {
+                        background-color: var(--bg-subsubmenu--hover);
+                    }
+
+                    &:focus-within > a {
+                        color: var(--color-subsubmenu-item--hover);
+                    }
+
+                    @media (hover: hover) {
+                        &:hover {
+                            background-color: var(--bg-subsubmenu--hover);
+
+                            & > a {
+                                color: var(--color-subsubmenu-item--hover);
+                            }
+                        }
                     }
                 }
             }
@@ -255,55 +326,29 @@ nav.principal {
     }
 }
 
-/* a:not(.no-border) {
-    background-image: linear-gradient(var(--color-a--hover), var(--color-a--hover));
-    background-repeat: no-repeat;
-    background-position: center bottom;
-    background-size: 0 2px;
-    transition: background-size 0.3s ease-out;
-
-    &:focus-visible {
-        color: var(--color-a--hover);
-        background-size: 100% 2px;
-    }
-
-    @media (hover: hover) {
-        &:hover {
-            color: var(--color-a--hover);
-            background-size: 100% 2px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
-    }
-} */
-
-/* =========== Escritorio ================ */
-/*      --- Pantallas mayores --- */
-
+/* ==========================================================================
+   2. ESCRITORIO (≥ 600px)
+   ========================================================================== */
 @media (min-width: 600px) {
     nav.principal {
-        /* Anulando la regla de inicio */
-
-        & #icon-menu {
-            & + label {
-                display: none;
-            }
+        /* El botón hamburguesa ya no hace falta */
+        & #icon-menu + label {
+            display: none;
         }
 
-        a {
-            /* padding-block	Eje vertical	padding-top + padding-bottom */
+        /* ---------- 2.1 Barra horizontal ---------- */
+
+        & a {
+            display: block;
+            line-height: var(--h-menu);
+            white-space: nowrap;
+            overflow-wrap: normal;
             padding-block: 0;
-            /* padding-inline	Eje horizontal	padding-left + padding-right */
             padding-inline: 1.25rem;
+            color: var(--color-menu-item);
         }
 
-        /* 
-            Barra horizontal siempre visible.
-            También cuando quedase marcado :checked desde el tamaño móvil
-        */
-
+        /* Siempre visible, también si quedó :checked desde el tamaño móvil */
         & > ul,
         & #icon-menu:checked ~ ul {
             display: flex;
@@ -311,84 +356,95 @@ nav.principal {
             align-items: center;
             padding: 0;
             max-height: none;
-            /* Para que el posible scroll del móvil no recorte el desplegable */
-            overflow: visible;
-        }
-
-        /* border-bottom linear-gradient */
-        & > ul {
-            & > li,
-            & > li > ul > li {
-                &::before {
-                    content: none;
-                }
-            }
-
-            & > li {
-                /* Submenú flotante */
-                & > ul {
-                    display: none;
-
-                    position: absolute;
-                    top: 100%;
-                    left: 0;
-                    /* z-index: 10; */
-                    min-width: 150%;
-                    margin-left: 0;
-                    padding: 0;
-                    border-radius: 0 0 5px 5px;
-                    box-shadow: 0 6px 12px rgb(0 0 0 / 0.3);
-
-                    & > li {
-                        width: 100%;
-                    }
-                }
-
-                /* Se abre con ratón y con teclado */
-                &:is(:hover, :focus-within) > ul {
-                    display: block;
-                }
-            }
-        }
-    }
-}
-
-/* Colores */
-
-@media (min-width: 600px) {
-    nav.principal {
-        /* background-color: var(--bg-menu-nav); */
-
-        a {
-            color: var(--color-menu-item);
+            overflow: visible; /* para no recortar los desplegables */
         }
 
         & > ul {
             background-color: transparent;
 
-            li {
+            /* Fuera los separadores del modo móvil */
+            & > li::before,
+            & > li > ul > li::before {
+                content: none;
+            }
+
+            /* Colores de hover / foco en la barra */
+            & > li {
                 &:focus-within > a {
                     color: var(--color-menu-item--hover);
                 }
 
                 @media (hover: hover) {
-                    &:hover {
+                    &:hover > a {
                         color: var(--color-menu-item--hover);
                     }
                 }
             }
 
-            & > li {
-                /* Submenú flotante */
-                & > ul {
-                    background-color: var(--bg-submenu);
-                    border-radius: 0 0 5px 5px;
-                    box-shadow: 5px 5px 10px rgb(0 0 0 / 0.3);
+            /* ---------- 2.2 Nivel 2 (desplegable) ---------- */
+            & > li > ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                z-index: 10;
+                width: max-content; /* ancho del ítem con más texto */
+                min-width: 150%;
+                margin-left: 0;
+                padding: 0;
+                background-color: var(--bg-submenu);
+                border-radius: 0 0 5px 5px;
+                box-shadow: 5px 5px 10px rgb(0 0 0 / 0.3);
 
-                    & li a {
-                        color: var(--color-submenu-item);
-                    }
+                & > li {
+                    width: 100%;
                 }
+
+                & li a {
+                    color: var(--color-submenu-item);
+                }
+            }
+
+            /* Se abre con ratón y con teclado */
+            & > li:is(:hover, :focus-within) > ul {
+                display: block;
+            }
+
+            /* ---------- 2.3 Nivel 3 (submenú lateral) ---------- */
+            & > li > ul > li > ul {
+                display: none;
+                position: absolute;
+                top: 0;
+                left: auto;
+                right: 100%; /* se abre a la izquierda del ítem padre */
+                z-index: 11;
+                width: max-content; /* ancho del ítem con más texto */
+                max-width: none; /* anula el tope del modo móvil */
+                /* min-width: 100%; */
+                margin-left: 0;
+                padding: 0;
+                background-color: var(--bg-subsubmenu);
+                border-radius: 5px 0 5px 5px;
+                box-shadow: 5px 5px 10px rgb(0 0 0 / 0.3);
+
+                & > li {
+                    width: 100%;
+                }
+
+                & li a {
+                    color: var(--color-subsubmenu-item);
+                }
+
+                /* Para abrirlo a la derecha en su lugar:
+                   left: 100%;
+                   right: auto;
+                   border-radius: 0 5px 5px 5px;
+                */
+            }
+
+            /* Se abre al hover del li padre (nivel 2) y con teclado */
+            & > li > ul > li:is(:hover, :focus-within) > ul {
+                display: block;
             }
         }
     }
