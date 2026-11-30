@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <meta name="robots" content="noIndex, noFollow" />
+        <meta
+            name="description"
+            content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110). Unidad Formativa UF1305, Programación con lenguajes de guión en páginas web" />
+
+        <!-- Utilícese una hoja de estilos Normalize -->
+        <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css" />
+
+        <!-- Hojas de estilos de terceros -->
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+            rel="stylesheet" />
+
+        <!-- Ruta a nuestras hojas de estilos -->
+        <link rel="stylesheet" href="../../assets/css/visibilidad.css" />
+        <link rel="stylesheet" href="../../assets/css/vars.css" />
+        <link rel="stylesheet" href="../../assets/css/transitions.css" />
+        <link rel="stylesheet" href="../../assets/css/images.css" />
+        <!-- <link rel="stylesheet" href="../assets/css/carrousel.css" /> -->
+
+        <link rel="stylesheet" href="../../assets/css/typografia.css" />
+        <link rel="stylesheet" href="../../assets/css/menu.css" />
+        <link rel="stylesheet" href="../../assets/css/formularios.css" />
+        <link rel="stylesheet" href="../../assets/css/footer.css" />
+        <link rel="stylesheet" href="../../assets/css/estilos.css" />
+        <link rel="stylesheet" href="../../assets/css/ejercicios-indice.css" />
+        <!-- <link rel="stylesheet" href="../assets/css/mario-game.css" /> -->
+
+        <!-- <script src="../assets/js/mario-class.js" defer></script> -->
+        <!-- <script type="module" src="../assets/js/mario/main.js"></script> -->
+
+        <!-- Título de la pestaña del navegador -->
+        <title>Ejercicios de repaso JavaScript | UF1305</title>
+    </head>
+
+    <body class="js">
+        <header id="header"></header>
+        <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
+
+        <main class="agua">
+            <section class="ejercicios-js">
+                <header class="img-before portada">
+                    <h2>Ejercicios JavaScript</h2>
+                </header>
+
+                <!-- ESCENARIO -->
+                <article class="cuestionario">
+                    <h3>Ruta de ejercicios JavaScript</h3>
+
+                    <p class="intro">
+                        Diez ejercicios ordenados de menor a mayor dificultad. Tus respuestas se guardan en este
+                        navegador y al final verás cuáles son correctas.
+                    </p>
+                    <p class="progreso-bloque">
+                        <label for="progreso">Progreso</label>
+                        <progress id="progreso" max="10" value="0"></progress>
+                        <output id="progreso-texto" for="progreso">0 de 10</output>
+                    </p>
+
+                    <nav class="lista" aria-label="Lista de ejercicios">
+                        <ul>
+                            <li>
+                                <a class="ejercicio-item" href="ej-01.html" data-ejercicio="ej-01">
+                                    <span class="numero">01</span>
+                                    <span class="info">
+                                        <strong>Fórmula con funciones</strong>
+                                        <span>
+                                            Variables, funciones,
+                                            <code>import</code>
+                                            y
+                                            <code>console.log</code>
+                                        </span>
+                                    </span>
+                                    <span class="nivel nivel-1">Muy fácil</span>
+                                    <span class="marca-estado" hidden>✔ Respondido</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="ejercicio-item" href="ej-02.html" data-ejercicio="ej-02">
+                                    <span class="numero">02</span>
+                                    <span class="info">
+                                        <strong>Texto o número</strong>
+                                        <span>
+                                            Tipos de datos,
+                                            <code>typeof</code>
+                                            , conversión y plantillas de texto
+                                        </span>
+                                    </span>
+                                    <span class="nivel nivel-1">Muy fácil</span>
+                                    <span class="marca-estado" hidden>✔ Respondido</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="ejercicio-item" href="ej-03.html" data-ejercicio="ej-03">
+                                    <span class="numero">03</span>
+                                    <span class="info">
+                                        <strong>Calificaciones</strong>
+                                        <span>
+                                            <code>if</code>
+                                            /
+                                            <code>else if</code>
+                                            , comparaciones y orden de las condiciones
+                                        </span>
+                                    </span>
+                                    <span class="nivel nivel-2">Fácil</span>
+                                    <span class="marca-estado" hidden>✔ Respondido</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="ejercicio-item" href="ej-04.html" data-ejercicio="ej-04">
+                                    <span class="numero">04</span>
+                                    <span class="info">
+                                        <strong>Bucle con filtro</strong>
+                                        <span>
+                                            <code>for</code>
+                                            , acumuladores, operador
+                                            <code>%</code>
+                                            y
+                                            <code>continue</code>
+                                        </span>
+                                    </span>
+                                    <span class="nivel nivel-2">Fácil</span>
+                                    <span class="marca-estado" hidden>✔ Respondido</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="ejercicio-item" href="ej-05.html" data-ejercicio="ej-05">
+                                    <span class="numero">05</span>
+                                    <span class="info">
+                                        <strong>Transformar arrays</strong>
+                                        <span>
+                                            <code>filter</code>
+                                            ,
+                                            <code>map</code>
+                                            ,
+                                            <code>reduce</code>
+                                            y funciones como argumento
+                                        </span>
+                                    </span>
+                                    <span class="nivel nivel-3">Media</span>
+                                    <span class="marca-estado" hidden>✔ Respondido</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="ejercicio-item" href="ej-06.html" data-ejercicio="ej-06">
+                                    <span class="numero">06</span>
+                                    <span class="info">
+                                        <strong>Inventario</strong>
+                                        <span>Arrays de objetos, desestructuración y búsqueda de un máximo</span>
+                                    </span>
+                                    <span class="nivel nivel-3">Media</span>
+                                    <span class="marca-estado" hidden>✔ Respondido</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="ejercicio-item" href="ej-07.html" data-ejercicio="ej-07">
+                                    <span class="numero">07</span>
+                                    <span class="info">
+                                        <strong>El DOM y los eventos</strong>
+                                        <span>
+                                            <code>querySelectorAll</code>
+                                            ,
+                                            <code>dataset</code>
+                                            , eventos y escritura en la página
+                                        </span>
+                                    </span>
+                                    <span class="nivel nivel-4">Difícil</span>
+                                    <span class="marca-estado" hidden>✔ Respondido</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="ejercicio-item" href="ej-08.html" data-ejercicio="ej-08">
+                                    <span class="numero">08</span>
+                                    <span class="info">
+                                        <strong>Ámbito y closures</strong>
+                                        <span>
+                                            Closures, referencias y diferencia entre
+                                            <code>var</code>
+                                            y
+                                            <code>let</code>
+                                        </span>
+                                    </span>
+                                    <span class="nivel nivel-4">Difícil</span>
+                                    <span class="marca-estado" hidden>✔ Respondido</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="ejercicio-item" href="ej-09.html" data-ejercicio="ej-09">
+                                    <span class="numero">09</span>
+                                    <span class="info">
+                                        <strong>Clases y herencia</strong>
+                                        <span>
+                                            <code>class</code>
+                                            ,
+                                            <code>extends</code>
+                                            ,
+                                            <code>super</code>
+                                            ,
+                                            <code>this</code>
+                                            y polimorfismo
+                                        </span>
+                                    </span>
+                                    <span class="nivel nivel-5">Muy difícil</span>
+                                    <span class="marca-estado" hidden>✔ Respondido</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="ejercicio-item" href="ej-10.html" data-ejercicio="ej-10">
+                                    <span class="numero">10</span>
+                                    <span class="info">
+                                        <strong>Asincronía</strong>
+                                        <span>
+                                            Bucle de eventos,
+                                            <code>setTimeout</code>
+                                            , promesas y
+                                            <code>async</code>
+                                            /
+                                            <code>await</code>
+                                        </span>
+                                    </span>
+                                    <span class="nivel nivel-5">Muy difícil</span>
+                                    <span class="marca-estado" hidden>✔ Respondido</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </article>
+                <nav class="paginacion" aria-label="Acciones">
+                    <ul>
+                        <li><a href="ej-01.html">Empezar por el 01</a></li>
+                        <li><a href="resultados.html">Ver resultados →</a></li>
+                    </ul>
+                </nav>
+            </section>
+        </main>
+
+        <footer id="footer"></footer>
+
+        <script type="module">
+            async function includeHTML(selector, url) {
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error(`Error cargando ${url}: ${response.status}`);
+                }
+
+                document.querySelector(selector).innerHTML = await response.text();
+            }
+
+            await Promise.all([
+                includeHTML("#header", "../../layouts/header.html"),
+                includeHTML("#menu", "../../layouts/menu.html"),
+                includeHTML("#footer", "../../layouts/footer.html"),
+            ]);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,138 @@
+/* ejercicios-indice.css — lista de ejercicios.
+   Todo está acotado a .ejercicios-js para no chocar con las hojas de la web.
+   Usa currentColor y opacidad, así se adapta al color de texto y fondo del sitio. */
+
+.ejercicios-js {
+    --ej-acento: #2f5fc4;
+    --ej-bien: #17803f;
+}
+
+.ejercicios-js .cuestionario {
+    max-width: 48rem;
+    margin-inline: auto;
+}
+.ejercicios-js .intro {
+    margin-block: 1rem;
+}
+.ejercicios-js .progreso-bloque {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+}
+.ejercicios-js progress {
+    flex: 1;
+    min-width: 8rem;
+    accent-color: var(--ej-acento);
+}
+
+/* Lista de ejercicios */
+.ejercicios-js .lista ul {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1.2rem 0;
+    padding: 0;
+    list-style: none;
+}
+.ejercicios-js .ejercicio-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 1rem 1.2rem;
+    color: inherit;
+    text-decoration: none;
+    border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+    border-radius: 12px;
+    transition:
+        border-color 0.15s,
+        transform 0.15s;
+}
+.ejercicios-js .ejercicio-item:hover,
+.ejercicios-js .ejercicio-item:focus-visible {
+    border-color: var(--ej-acento);
+    transform: translateY(-1px);
+}
+.ejercicios-js .ejercicio-item.respondido {
+    border-style: dashed;
+    border-color: var(--ej-acento);
+}
+.ejercicios-js .numero {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    font-weight: 700;
+    color: var(--ej-acento);
+    border: 2px solid var(--ej-acento);
+    border-radius: 50%;
+}
+.ejercicios-js .info {
+    display: grid;
+    flex: 1;
+    min-width: 11rem;
+}
+.ejercicios-js .info span {
+    font-size: 0.9rem;
+    opacity: 0.75;
+}
+.ejercicios-js .marca-estado {
+    flex-basis: 100%;
+    color: var(--ej-bien);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* Insignias de nivel (blanco sobre fondo oscuro: contraste AA) */
+.ejercicios-js .nivel {
+    display: inline-block;
+    padding: 0.15rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #fff;
+    border-radius: 99px;
+}
+.ejercicios-js .nivel-1 {
+    background: #17803f;
+}
+.ejercicios-js .nivel-2 {
+    background: #5a7a12;
+}
+.ejercicios-js .nivel-3 {
+    background: #8f6400;
+}
+.ejercicios-js .nivel-4 {
+    background: #b0540f;
+}
+.ejercicios-js .nivel-5 {
+    background: #b83232;
+}
+
+/* Acciones */
+.ejercicios-js .paginacion {
+    max-width: 48rem;
+    margin: 1rem auto;
+}
+.ejercicios-js .paginacion ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.ejercicios-js .paginacion a {
+    display: block;
+    padding: 0.5rem 1rem;
+    color: inherit;
+    text-decoration: none;
+    border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+    border-radius: 9px;
+}
+.ejercicios-js .paginacion a:hover,
+.ejercicios-js .paginacion a:focus-visible {
+    border-color: var(--ej-acento);
+}

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <meta name="robots" content="noIndex, noFollow" />
+        <meta
+            name="description"
+            content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110). Unidad Formativa UF1305, Programación con lenguajes de guión en páginas web" />
+
+        <!-- Utilícese una hoja de estilos Normalize -->
+        <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css" />
+
+        <!-- Hojas de estilos de terceros -->
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+            rel="stylesheet" />
+
+        <!-- Ruta a nuestras hojas de estilos -->
+        <link rel="stylesheet" href="../../assets/css/visibilidad.css" />
+        <link rel="stylesheet" href="../../assets/css/vars.css" />
+        <link rel="stylesheet" href="../../assets/css/transitions.css" />
+        <link rel="stylesheet" href="../../assets/css/images.css" />
+        <!-- <link rel="stylesheet" href="../assets/css/carrousel.css" /> -->
+
+        <link rel="stylesheet" href="../../assets/css/typografia.css" />
+        <link rel="stylesheet" href="../../assets/css/menu.css" />
+        <link rel="stylesheet" href="../../assets/css/formularios.css" />
+        <link rel="stylesheet" href="../../assets/css/footer.css" />
+        <link rel="stylesheet" href="../../assets/css/estilos.css" />
+        <link rel="stylesheet" href="../../assets/css/ejercicios.css" />
+
+        <!-- <script src="../assets/js/mario-class.js" defer></script> -->
+        <!-- <script type="module" src="../assets/js/mario/main.js"></script> -->
+
+        <!-- Título de la pestaña del navegador -->
+        <title>Ejercicios de repaso JavaScript | UF1305</title>
+    </head>
+
+    <body class="js">
+        <header id="header"></header>
+        <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
+
+        <main class="agua">
+            <section class="ejercicios-js">
+                <header class="img-before portada">
+                    <h2>Ejercicios JavaScript</h2>
+                </header>
+
+                <!-- ESCENARIO -->
+                <article class="cuestionario">
+                    <h3>Resultados</h3>
+
+                    <section class="grupo grupo-correctas" aria-labelledby="t-correctas">
+                        <h2 id="t-correctas">
+                            ✔ Correctas (
+                            <span data-total="correctas">0</span>
+                            )
+                        </h2>
+                        <ul data-lista="correctas"></ul>
+                    </section>
+                    <section class="grupo grupo-incorrectas" aria-labelledby="t-incorrectas">
+                        <h2 id="t-incorrectas">
+                            ✘ Incorrectas (
+                            <span data-total="incorrectas">0</span>
+                            )
+                        </h2>
+                        <ul data-lista="incorrectas"></ul>
+                    </section>
+                    <section class="grupo grupo-pendientes" aria-labelledby="t-pendientes">
+                        <h2 id="t-pendientes">
+                            Sin responder (
+                            <span data-total="pendientes">0</span>
+                            )
+                        </h2>
+                        <ul data-lista="pendientes"></ul>
+                    </section>
+
+                    <section aria-labelledby="t-json">
+                        <h2 id="t-json">Tus respuestas en JSON</h2>
+                        <p>
+                            <label for="alumno">Nombre</label>
+                            <input type="text" id="alumno" autocomplete="name" maxlength="80" />
+                        </p>
+                        <p class="botones">
+                            <button type="button" id="descargar">Descargar respuestas.json</button>
+                            <label class="boton secundario">
+                                Importar JSON
+                                <input class="oculto" type="file" id="importar" accept=".json,application/json" />
+                            </label>
+                            <button type="button" id="borrar" class="secundario">Borrar respuestas</button>
+                        </p>
+                        <p><output id="estado" aria-live="polite"></output></p>
+                        <details>
+                            <summary>Ver el contenido del JSON</summary>
+                            <pre><code id="vista-json"></code></pre>
+                        </details>
+                    </section>
+                </article>
+
+                <nav class="ejercicios-nav" aria-label="Todos los ejercicios">
+                    <ul>
+                        <li>
+                            <a data-ejercicio="ej-01" href="ej-01.html">
+                                <span class="oculto">Ejercicio</span>
+                                01
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-02" href="ej-02.html">
+                                <span class="oculto">Ejercicio</span>
+                                02
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-03" href="ej-03.html">
+                                <span class="oculto">Ejercicio</span>
+                                03
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-04" href="ej-04.html">
+                                <span class="oculto">Ejercicio</span>
+                                04
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-05" href="ej-05.html">
+                                <span class="oculto">Ejercicio</span>
+                                05
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-06" href="ej-06.html">
+                                <span class="oculto">Ejercicio</span>
+                                06
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-07" href="ej-07.html">
+                                <span class="oculto">Ejercicio</span>
+                                07
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-08" href="ej-08.html">
+                                <span class="oculto">Ejercicio</span>
+                                08
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-09" href="ej-09.html">
+                                <span class="oculto">Ejercicio</span>
+                                09
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-10" href="ej-10.html">
+                                <span class="oculto">Ejercicio</span>
+                                10
+                            </a>
+                        </li>
+                        <li><a href="resultados.html" aria-current="page">Resultados</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <aside class="nota aviso" id="aviso-archivo" hidden>
+                <p>
+                    <strong>Atención:</strong>
+                    has abierto el archivo con doble clic (
+                    <code>file://</code>
+                    ) y el navegador bloquea los módulos. Usa un servidor local, por ejemplo la extensión
+                    <em>Live Server</em>
+                    de VS Code.
+                </p>
+            </aside>
+        </main>
+
+        <footer id="footer"></footer>
+
+        <script type="module">
+            async function includeHTML(selector, url) {
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error(`Error cargando ${url}: ${response.status}`);
+                }
+
+                document.querySelector(selector).innerHTML = await response.text();
+            }
+
+            await Promise.all([
+                includeHTML("#header", "../../layouts/header.html"),
+                includeHTML("#menu", "../../layouts/menu.html"),
+                includeHTML("#footer", "../../layouts/footer.html"),
+            ]);
+        </script>
+    </body>
+</html>

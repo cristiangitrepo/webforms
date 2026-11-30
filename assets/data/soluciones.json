@@ -1,0 +1,74 @@
+{
+  "ejercicios": [
+    {
+      "id": "ej-01",
+      "titulo": "Fórmula con funciones",
+      "correcta": "c",
+      "valor": "5.099",
+      "explicacion": "(4 + 2)² = 36 y (7 − 3)² = 16. (36 + 16) / 2 = 26 y √26 ≈ 5.099."
+    },
+    {
+      "id": "ej-02",
+      "titulo": "Texto o número",
+      "correcta": "b",
+      "valor": "2035 y 65",
+      "explicacion": "Con un texto, el operador + concatena: \"20\" + \"3\" + 5 da \"2035\". Convertidos a número: 20 × 3 + 5 = 65."
+    },
+    {
+      "id": "ej-03",
+      "titulo": "Calificaciones",
+      "correcta": "a",
+      "valor": "No apto / Notable",
+      "explicacion": "Ana no llega al 0.8 de asistencia. Luis tiene justo 0.8 (no es menor) y una media de 7.2: Notable."
+    },
+    {
+      "id": "ej-04",
+      "titulo": "Bucle con filtro",
+      "correcta": "d",
+      "valor": "180",
+      "explicacion": "Los múltiplos de 3 o 5 hasta 30 suman 225. Al saltar 15 y 30 se restan 45: quedan 180."
+    },
+    {
+      "id": "ej-05",
+      "titulo": "Transformar arrays",
+      "correcta": "b",
+      "valor": "8",
+      "explicacion": "Aprobadas: [7, 9, 5, 8, 6]. Con un punto más: [8, 10, 6, 9, 7]. Suman 40 y 40 / 5 = 8."
+    },
+    {
+      "id": "ej-06",
+      "titulo": "Inventario",
+      "correcta": "c",
+      "valor": "390 € — Monitor",
+      "explicacion": "Valores: 100, 0, 240 y 50. El total es 390 € y el mayor es el del Monitor."
+    },
+    {
+      "id": "ej-07",
+      "titulo": "El DOM y los eventos",
+      "correcta": "a",
+      "valor": "25.20",
+      "explicacion": "Papelería: 10 + 12 + 6 = 28 €. Supera los 20 €, así que con el 10 % de descuento queda en 25.20."
+    },
+    {
+      "id": "ej-08",
+      "titulo": "Ámbito y closures",
+      "correcta": "d",
+      "valor": "6-15-3",
+      "explicacion": "a y c son el mismo contador, que avanza tres veces (6). b llega a 15. Con var solo existe una i, que al terminar el bucle vale 3."
+    },
+    {
+      "id": "ej-09",
+      "titulo": "Clases y herencia",
+      "correcta": "b",
+      "valor": "Cuadrado: 25.00 | 49.57",
+      "explicacion": "Las áreas son 12, 25 y 12.566… El mayor es el Cuadrado y el total redondeado es 49.57."
+    },
+    {
+      "id": "ej-10",
+      "titulo": "Asincronía",
+      "correcta": "c",
+      "valor": "ADFCEB",
+      "explicacion": "Primero lo síncrono (A, D, F), después las microtareas en orden (C, E) y por último el temporizador (B)."
+    }
+  ]
+}

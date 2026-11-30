@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <meta name="robots" content="noIndex, noFollow" />
+        <meta
+            name="description"
+            content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110). Unidad Formativa UF1305, Programación con lenguajes de guión en páginas web" />
+
+        <!-- Utilícese una hoja de estilos Normalize -->
+        <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css" />
+
+        <!-- Hojas de estilos de terceros -->
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+            rel="stylesheet" />
+
+        <!-- Ruta a nuestras hojas de estilos -->
+        <link rel="stylesheet" href="../../assets/css/visibilidad.css" />
+        <link rel="stylesheet" href="../../assets/css/vars.css" />
+        <link rel="stylesheet" href="../../assets/css/transitions.css" />
+        <link rel="stylesheet" href="../../assets/css/images.css" />
+        <!-- <link rel="stylesheet" href="../assets/css/carrousel.css" /> -->
+
+        <link rel="stylesheet" href="../../assets/css/typografia.css" />
+        <link rel="stylesheet" href="../../assets/css/menu.css" />
+        <link rel="stylesheet" href="../../assets/css/formularios.css" />
+        <link rel="stylesheet" href="../../assets/css/footer.css" />
+        <link rel="stylesheet" href="../../assets/css/estilos.css" />
+        <link rel="stylesheet" href="../../assets/css/ejercicios.css" />
+
+        <!-- <script src="../assets/js/mario-class.js" defer></script> -->
+        <!-- <script type="module" src="../assets/js/mario/main.js"></script> -->
+
+        <!-- Título de la pestaña del navegador -->
+        <title>Ejercicios de repaso JavaScript | UF1305</title>
+    </head>
+
+    <body class="js">
+        <header id="header"></header>
+        <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
+
+        <main class="agua">
+            <section class="ejercicios-js">
+                <header class="img-before portada">
+                    <h2>Ejercicios JavaScript</h2>
+                </header>
+
+                <!-- ESCENARIO -->
+                <article class="cuestionario">
+                    <h3>Ejercicio 05</h3>
+
+                    <section aria-labelledby="t-datos">
+                        <h2 id="t-datos">Las notas</h2>
+                        <pre><code>const notas = [7, 3, 9, 5, 4, 8, 6];</code></pre>
+                    </section>
+
+                    <section aria-labelledby="t-tarea">
+                        <h2 id="t-tarea">Qué tienes que hacer</h2>
+                        <p>
+                            Escribe tu código en
+                            <code>assets/js/ejercicios/ej-05/main.js</code>
+                            . Tienes ayuda en
+                            <code>arrays.js</code>
+                            .
+                        </p>
+                        <ol>
+                            <li>
+                                Quédate con las notas aprobadas usando
+                                <code>filter</code>
+                                y
+                                <code>estaAprobada</code>
+                                .
+                            </li>
+                            <li>
+                                Sube un punto a cada una (máximo 10) con
+                                <code>map</code>
+                                y
+                                <code>subirPunto</code>
+                                .
+                            </li>
+                            <li>
+                                Súmalas con
+                                <code>reduce</code>
+                                y
+                                <code>acumular</code>
+                                , empezando en 0.
+                            </li>
+                            <li>
+                                Guarda en
+                                <code>resultado</code>
+                                la
+                                <strong>media</strong>
+                                de las notas transformadas y muéstrala.
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section aria-labelledby="t-respuesta">
+                        <h2 id="t-respuesta">Tu respuesta</h2>
+                        <form id="formulario" data-ejercicio="ej-05">
+                            <fieldset>
+                                <legend>
+                                    ¿Cuánto vale
+                                    <code>resultado</code>
+                                    ?
+                                </legend>
+                                <ul class="opciones">
+                                    <li>
+                                        <label class="opcion">
+                                            <input type="radio" name="respuesta" value="a" required />
+                                            <span class="letra">a)</span>
+                                            <span class="valor">7</span>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="opcion">
+                                            <input type="radio" name="respuesta" value="b" required />
+                                            <span class="letra">b)</span>
+                                            <span class="valor">8</span>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="opcion">
+                                            <input type="radio" name="respuesta" value="c" required />
+                                            <span class="letra">c)</span>
+                                            <span class="valor">6</span>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="opcion">
+                                            <input type="radio" name="respuesta" value="d" required />
+                                            <span class="letra">d)</span>
+                                            <span class="valor">40</span>
+                                        </label>
+                                    </li>
+                                </ul>
+                            </fieldset>
+                            <p><button type="submit">Guardar respuesta</button></p>
+                            <p><output id="estado" aria-live="polite"></output></p>
+                        </form>
+                    </section>
+
+                    <nav class="paginacion" aria-label="Anterior y siguiente">
+                        <ul>
+                            <li><a href="ej-04.html">← Anterior</a></li>
+                            <li><a href="ej-06.html">Siguiente →</a></li>
+                        </ul>
+                    </nav>
+                </article>
+
+                <nav class="ejercicios-nav" aria-label="Todos los ejercicios">
+                    <ul>
+                        <li>
+                            <a data-ejercicio="ej-01" href="ej-01.html">
+                                <span class="oculto">Ejercicio</span>
+                                01
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-02" href="ej-02.html">
+                                <span class="oculto">Ejercicio</span>
+                                02
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-03" href="ej-03.html">
+                                <span class="oculto">Ejercicio</span>
+                                03
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-04" href="ej-04.html">
+                                <span class="oculto">Ejercicio</span>
+                                04
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-05" href="ej-05.html" aria-current="page">
+                                <span class="oculto">Ejercicio</span>
+                                05
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-06" href="ej-06.html">
+                                <span class="oculto">Ejercicio</span>
+                                06
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-07" href="ej-07.html">
+                                <span class="oculto">Ejercicio</span>
+                                07
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-08" href="ej-08.html">
+                                <span class="oculto">Ejercicio</span>
+                                08
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-09" href="ej-09.html">
+                                <span class="oculto">Ejercicio</span>
+                                09
+                            </a>
+                        </li>
+                        <li>
+                            <a data-ejercicio="ej-10" href="ej-10.html">
+                                <span class="oculto">Ejercicio</span>
+                                10
+                            </a>
+                        </li>
+                        <li><a href="resultados.html">Resultados</a></li>
+                    </ul>
+                </nav>
+            </section>
+            <aside class="nota aviso" id="aviso-archivo" hidden>
+                <p>
+                    <strong>Atención:</strong>
+                    has abierto el archivo con doble clic (
+                    <code>file://</code>
+                    ) y el navegador bloquea los módulos. Usa un servidor local, por ejemplo la extensión
+                    <em>Live Server</em>
+                    de VS Code.
+                </p>
+            </aside>
+        </main>
+
+        <footer id="footer"></footer>
+
+        <script type="module">
+            async function includeHTML(selector, url) {
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error(`Error cargando ${url}: ${response.status}`);
+                }
+
+                document.querySelector(selector).innerHTML = await response.text();
+            }
+
+            await Promise.all([
+                includeHTML("#header", "../../layouts/header.html"),
+                includeHTML("#menu", "../../layouts/menu.html"),
+                includeHTML("#footer", "../../layouts/footer.html"),
+            ]);
+        </script>
+    </body>
+</html>
