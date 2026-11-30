@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <meta name="robots" content="noIndex, noFollow" />
+        <meta name="description" content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110). Unidad Formativa UF1305, Programación con lenguajes de guión en páginas web" />
+
+        <!-- Utilícese una hoja de estilos Normalize -->
+        <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css" />
+
+        <!-- Hojas de estilos de terceros -->
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+
+        <!-- Ruta a nuestras hojas de estilos -->
+        <link rel="stylesheet" href="../../assets/css/visibilidad.css" />
+        <link rel="stylesheet" href="../../assets/css/vars.css" />
+        <link rel="stylesheet" href="../../assets/css/transitions.css" />
+        <link rel="stylesheet" href="../../assets/css/images.css" />
+        <!-- <link rel="stylesheet" href="../assets/css/carrousel.css" /> -->
+
+        <link rel="stylesheet" href="../../assets/css/typografia.css" />
+        <link rel="stylesheet" href="../../assets/css/menu.css" />
+        <link rel="stylesheet" href="../../assets/css/formularios.css" />
+        <link rel="stylesheet" href="../../assets/css/footer.css" />
+        <link rel="stylesheet" href="../../assets/css/estilos.css" />
+        <link rel="stylesheet" href="../../assets/css/ejercicios.css" />
+
+        <script type="module" src="../../assets/js/ejercicios/mates-01.js"></script>
+
+        <!-- Título de la pestaña del navegador -->
+        <title>Ejercicios de repaso JavaScript | UF1305</title>
+    </head>
+
+    <body class="js">
+        <header id="header"></header>
+        <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
+
+        <main class="agua">
+            <section class="ejercicios-js">
+                <header class="img-before portada">
+                    <h2>Ejercicios JavaScript</h2>
+                </header>
+
+                <!-- ESCENARIO -->
+                <article class="cuestionario">
+                    <h3>Ejercicio 01</h3>
+
+                    <h4>Calcular el área del círculo</h4>
+
+                    <fieldset class="sin-form">
+                        <legend>Área de un círculo</legend>
+                        <ul>
+                            <li style="display: block; margin: 1em 0">
+                                <label for="radio">Introduzca el radio</label>
+                                <input type="number" name="radio" id="radio" min="1" />
+                            </li>
+                            <li>
+                                <button type="button" id="areaCirculo">Calcular área del círculo</button>
+                            </li>
+                        </ul>
+                    </fieldset>
+
+                    <output id="mates-01"></output>
+
+                    <h4>Calcular Teorema de Pitágoras</h4>
+                    <fieldset class="sin-form">
+                        <legend>Calcular el área de un triángulo rectángulo</legend>
+                        <ul>
+                            <li>
+                                <label for="catetoA">Introduzca el valor del cateto A</label>
+                                <input type="number" name="catetoA" id="catetoA" min="1" />
+                            </li>
+                            <li>
+                                <label for="catetoB">Introduzca el valor del cateto B</label>
+                                <input type="number" name="catetoB" id="catetoB" min="1" />
+                            </li>
+                            <li>
+                                <button type="button" id="teoremaPitagoras">Calcular teorema de Pitágoras</button>
+                            </li>
+                        </ul>
+                    </fieldset>
+                    <output id="mates-02"></output>
+                </article>
+            </section>
+        </main>
+
+        <footer id="footer"></footer>
+
+        <script type="module">
+            async function includeHTML(selector, url) {
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error(`Error cargando ${url}: ${response.status}`);
+                }
+
+                document.querySelector(selector).innerHTML = await response.text();
+            }
+
+            await Promise.all([includeHTML("#header", "../../layouts/header.html"), includeHTML("#menu", "../../layouts/menu.html"), includeHTML("#footer", "../../layouts/footer.html")]);
+        </script>
+    </body>
+</html>
