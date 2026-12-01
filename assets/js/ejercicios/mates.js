@@ -1,12 +1,14 @@
 import { iniciar as mates01 } from "./mates/mates-01a.js";
 import { iniciar as mates02 } from "./mates/mates-02a.js";
 import { iniciar as mates03 } from "./mates/mates-03a.js";
+import { iniciar as mates04 } from "./mates/mates-04a.js";
 import { iniciar as mates05 } from "./mates/mates-05a.js";
 import { iniciar as heron } from "./mates/mates-06.js";
 
 mates01();
 mates02();
 mates03();
+mates04();
 mates05();
 
 // Comprueba que cada lado sea menor que la suma de los otros dos
