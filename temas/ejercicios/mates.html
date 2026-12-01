@@ -31,10 +31,9 @@
         <link rel="stylesheet" href="../../assets/css/estilos.css" />
         <link rel="stylesheet" href="../../assets/css/ejercicios.css" />
 
-        <!-- <script type="module" src="../../assets/js/ejercicios/mates-01.js"></script> -->
         <script type="module" src="../../assets/js/ejercicios/mates.js"></script>
-        <script type="module" src="../../assets/js/ejercicios/mates/mates-04a.js"></script>
-        <!-- <script type="module" src="../../assets/js/ejercicios/mates/mates-05a.js"></script> -->
+
+        <script type="module" src="../../assets/js/ejercicios/strings.js"></script>
 
         <!-- Título de la pestaña del navegador -->
         <title>Ejercicios de repaso JavaScript | UF1305</title>
@@ -264,6 +263,42 @@
                                 <button type="reset" class="secundario">Borrar</button>
                             </p>
                             <output id="mates-06" role="status"></output>
+                        </form>
+                    </section>
+                    <section class="problema">
+                        <h4>1.- Generador de nombre de usuario</h4>
+                        <p class="formula">usuario = inicial del nombre + apellido (en minúsculas y sin espacios)</p>
+                        <p class="usa">
+                            Usa
+                            <code>trim</code>
+                            ,
+                            <code>charAt</code>
+                            ,
+                            <code>toUpperCase</code>
+                            ,
+                            <code>toLowerCase</code>
+                            ,
+                            <code>replaceAll</code>
+                            y
+                            <code>length</code>
+                            .
+                        </p>
+                        <form id="formUsuario" class="form">
+                            <ul class="campo">
+                                <li>
+                                    <label for="usuarioNombre">Introduzca su nombre</label>
+                                    <input type="text" name="usuarioNombre" id="usuarioNombre" placeholder="Nombre" required />
+                                </li>
+                                <li>
+                                    <label for="usuarioApellido">Introduzca su primer apellido</label>
+                                    <input type="text" name="usuarioApellido" id="usuarioApellido" placeholder="Primer apellido" required />
+                                </li>
+                            </ul>
+                            <p class="botones">
+                                <button type="submit">Generar usuario</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+                            <output id="strings-01" role="status"></output>
                         </form>
                     </section>
                 </article>

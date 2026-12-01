@@ -13,7 +13,8 @@ function mostrarResultado() {
 }
 
 // Prepara el formulario
-function pedirRadioCircunferencia() {
+
+export function iniciar() {
     const formulario = document.querySelector("#formCircunferencia");
 
     formulario.addEventListener("submit", (evento) => {
@@ -24,8 +25,4 @@ function pedirRadioCircunferencia() {
     formulario.addEventListener("reset", () => {
         document.querySelector("#mates-04").textContent = "";
     });
-}
-
-export function iniciar() {
-    pedirRadioCircunferencia();
 }

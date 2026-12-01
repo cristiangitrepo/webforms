@@ -6,5 +6,15 @@ function calcularCircunferencia({ radio }) {
 }
 
 export function iniciar({ radio }) {
-    calcularCircunferencia({ radio });
+    return calcularCircunferencia({ radio });
 }
+
+// o //
+/*
+import { multiplicar, PI } from "../comun/calculos.js";
+
+export function iniciar({ radio }) {
+    return multiplicar(2, multiplicar(PI, radio));
+}
+
+*/
