@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <meta name="robots" content="noIndex, noFollow" />
+        <meta
+            name="description"
+            content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110). Unidad Formativa UF1305, Programación con lenguajes de guión en páginas web" />
+
+        <!-- Utilícese una hoja de estilos Normalize -->
+        <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css" />
+
+        <!-- Hojas de estilos de terceros -->
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+            rel="stylesheet" />
+
+        <!-- Ruta a nuestras hojas de estilos -->
+        <link rel="stylesheet" href="../../assets/css/visibilidad.css" />
+        <link rel="stylesheet" href="../../assets/css/vars.css" />
+        <link rel="stylesheet" href="../../assets/css/transitions.css" />
+        <link rel="stylesheet" href="../../assets/css/images.css" />
+        <!-- <link rel="stylesheet" href="../assets/css/carrousel.css" /> -->
+
+        <link rel="stylesheet" href="../../assets/css/typografia.css" />
+        <link rel="stylesheet" href="../../assets/css/menu.css" />
+        <link rel="stylesheet" href="../../assets/css/formularios.css" />
+        <link rel="stylesheet" href="../../assets/css/footer.css" />
+        <link rel="stylesheet" href="../../assets/css/estilos.css" />
+        <link rel="stylesheet" href="../../assets/css/ejercicios.css" />
+
+        <!-- <script type="module" src="../../assets/js/ejercicios/mates-01.js"></script> -->
+        <script type="module" src="../../assets/js/ejercicios/mates.js"></script>
+        <!-- <script type="module" src="../../assets/js/ejercicios/mates/mates-05a.js"></script> -->
+
+        <!-- Título de la pestaña del navegador -->
+        <title>Ejercicios de repaso JavaScript | UF1305</title>
+    </head>
+
+    <body class="js">
+        <header id="header"></header>
+        <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
+
+        <main class="agua">
+            <section class="ejercicios-js">
+                <header class="img-before portada">
+                    <h2>Ejercicios JavaScript</h2>
+                </header>
+
+                <!-- ESCENARIO -->
+                <article class="cuestionario">
+                    <h3>Ejercicios con Calculos.js</h3>
+
+                    <section class="problema">
+                        <h4>1. Área de un círculo</h4>
+                        <p class="formula">A = π · r²</p>
+                        <p class="usa">
+                            Usa
+                            <code>potencia</code>
+                            ,
+                            <code>multiplicar</code>
+                            y la constante
+                            <code>PI</code>
+                            .
+                        </p>
+                        <form id="formCirculo" class="form">
+                            <ul class="campo">
+                                <li>
+                                    <label for="radioCirculo">Radio</label>
+                                    <input
+                                        type="number"
+                                        id="radioCirculo"
+                                        name="radioCirculo"
+                                        min="1"
+                                        step="any"
+                                        required=""
+                                        inputmode="decimal"
+                                        placeholder="Radio de la circunferencia" />
+                                </li>
+                            </ul>
+                            <p class="botones">
+                                <button type="submit">Calcular área</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+                            <output id="mates-01" role="status"></output>
+                        </form>
+                    </section>
+
+                    <section class="problema">
+                        <h4>2.- Teorema de Pitágoras</h4>
+                        <p class="formula">c = √(a² + b²)</p>
+                        <p class="usa">
+                            Usa
+                            <code>potencia</code>
+                            ,
+                            <code>sumar</code>
+                            y
+                            <code>raizCuadrada</code>
+                            .
+                        </p>
+                        <form id="formPitagoras" class="form">
+                            <ul class="campo">
+                                <li>
+                                    <label for="catetoA">
+                                        Introduzca el valor del cateto
+                                        <code>a</code>
+                                    </label>
+                                    <input type="number" name="catetoA" id="catetoA" min="1" placeholder="cateto a" />
+                                </li>
+                                <li>
+                                    <label for="catetoB">
+                                        Introduzca el valor del cateto
+                                        <code>b</code>
+                                    </label>
+                                    <input type="number" name="catetoB" id="catetoB" min="1" placeholder="cateto b" />
+                                </li>
+                            </ul>
+                            <p class="botones">
+                                <button type="submit">Calcular hipotenusa</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+                            <output id="mates-01" role="status"></output>
+                        </form>
+                        <output id="mates-02"></output>
+                    </section>
+                    <section class="problema">
+                        <h4>3.- Ecuación de segundo grado</h4>
+                        <p class="formula">x = (-b + √(b² + 4ac))/2a</p>
+                        <p class="usa">
+                            Usa
+                            <code>sumar</code>
+                            ,
+                            <code>restar</code>
+                            ,
+                            <code>multiplicar</code>
+                            ,
+                            <code>dividir</code>
+                            y
+                            <code>raizCuadrada</code>
+                            .
+                        </p>
+                        <form id="ecuacion2Grado" class="form">
+                            <ul class="campo">
+                                <li>
+                                    <label for="ecuacionA">Introduzca el valor de la variable A</label>
+                                    <input type="number" name="ecuacionA" id="ecuacionA" min="1" placeholder="a" />
+                                </li>
+                                <li>
+                                    <label for="ecuacionB">Introduzca el valor de la variable B</label>
+                                    <input type="number" name="ecuacionB" id="ecuacionB" max="-1" placeholder="b" />
+                                </li>
+                                <li>
+                                    <label for="ecuacionC">Introduzca el valor de la variable C</label>
+                                    <input type="number" name="ecuacionC" id="ecuacionC" min="1" placeholder="c" />
+                                </li>
+                            </ul>
+                            <p class="botones">
+                                <button type="submit">Calcular hipotenusa</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+                            <output id="mates-03" role="status"></output>
+                        </form>
+                    </section>
+                    <section class="problema">
+                        <h4>4. Perímetro de una circunferencia</h4>
+                        <p class="formula">l = 2 π r</p>
+                        <p class="usa">
+                            Usa
+                            <code>multiplicar</code>
+                            y la constante
+                            <code>PI</code>
+                        </p>
+                        <form id="formCircunferencia" class="form">
+                            <ul class="campo">
+                                <li>
+                                    <label for="radioCircunferencia">Radio</label>
+                                    <input
+                                        type="number"
+                                        id="radioCircunferencia"
+                                        name="radioCircunferencia"
+                                        min="1"
+                                        step="any"
+                                        required=""
+                                        inputmode="decimal"
+                                        placeholder="Radio de la circunferencia" />
+                                </li>
+                            </ul>
+                            <p class="botones">
+                                <button type="submit">Calcular área</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+                            <output id="mates-04" role="status"></output>
+                        </form>
+                    </section>
+
+                    <section class="problema">
+                        <h4>5. Interés compuesto</h4>
+
+                        <p class="formula">
+                            A = P · (1 + r)
+                            <sup>t</sup>
+                        </p>
+
+                        <p class="usa">
+                            Usa
+                            <code>sumar</code>
+                            ,
+                            <code>potencia</code>
+                            y
+                            <code>multiplicar</code>
+                            .
+                        </p>
+
+                        <form id="formInteresCompuesto" class="form">
+                            <ul class="campo">
+                                <li>
+                                    <label for="capitalInicial">Capital inicial (P)</label>
+
+                                    <input
+                                        type="number"
+                                        id="capitalInicial"
+                                        name="capitalInicial"
+                                        min="0"
+                                        step="any"
+                                        required
+                                        placeholder="Capital inicial" />
+                                </li>
+
+                                <li>
+                                    <label for="tipoInteres">Tipo de interés (r)</label>
+
+                                    <input
+                                        type="number"
+                                        id="tipoInteres"
+                                        name="tipoInteres"
+                                        min="0"
+                                        step="any"
+                                        required
+                                        placeholder="Ejemplo: 0.05" />
+                                </li>
+
+                                <li>
+                                    <label for="tiempo">Tiempo en años (t)</label>
+
+                                    <input
+                                        type="number"
+                                        id="tiempo"
+                                        name="tiempo"
+                                        min="0"
+                                        step="1"
+                                        required
+                                        placeholder="Número de años" />
+                                </li>
+                            </ul>
+
+                            <p class="botones">
+                                <button type="submit">Calcular interés</button>
+
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+
+                            <output id="mates-05" role="status"></output>
+                        </form>
+                    </section>
+                    <section class="problema">
+                        <h4>6.- Fórmula de Herón</h4>
+                        <p class="formula">s = (a + b + c) / 2 &nbsp;&nbsp; A = √(s(s − a)(s − b)(s − c))</p>
+                        <p class="usa">
+                            Usa
+                            <code>sumar</code>
+                            ,
+                            <code>restar</code>
+                            ,
+                            <code>multiplicar</code>
+                            ,
+                            <code>dividir</code>
+                            y
+                            <code>raizCuadrada</code>
+                            .
+                        </p>
+                        <form id="formHeron" class="form">
+                            <ul class="campo">
+                                <li>
+                                    <label for="heronA">Introduzca el valor del lado A</label>
+                                    <input
+                                        type="number"
+                                        name="heronA"
+                                        id="heronA"
+                                        min="1"
+                                        step="any"
+                                        placeholder="Lado del triángulo A"
+                                        required />
+                                </li>
+                                <li>
+                                    <label for="heronB">Introduzca el valor del lado B</label>
+                                    <input
+                                        type="number"
+                                        name="heronB"
+                                        id="heronB"
+                                        min="1"
+                                        step="any"
+                                        placeholder="Lado del triángulo B"
+                                        required />
+                                </li>
+                                <li>
+                                    <label for="heronC">Introduzca el valor del lado C</label>
+                                    <input
+                                        type="number"
+                                        name="heronC"
+                                        id="heronC"
+                                        min="1"
+                                        step="any"
+                                        placeholder="Lado del triángulo C"
+                                        required />
+                                </li>
+                            </ul>
+                            <p class="botones">
+                                <button type="submit">Calcular área triángulo</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+                            <output id="mates-06" role="status"></output>
+                        </form>
+                    </section>
+                </article>
+            </section>
+        </main>
+
+        <footer id="footer"></footer>
+
+        <script type="module">
+            async function includeHTML(selector, url) {
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error(`Error cargando ${url}: ${response.status}`);
+                }
+
+                document.querySelector(selector).innerHTML = await response.text();
+            }
+
+            await Promise.all([
+                includeHTML("#header", "../../layouts/header.html"),
+                includeHTML("#menu", "../../layouts/menu.html"),
+                includeHTML("#footer", "../../layouts/footer.html"),
+            ]);
+        </script>
+    </body>
+</html>
