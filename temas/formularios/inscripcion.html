@@ -10,7 +10,9 @@
         <!-- Indéxame NO y sígueme NO -->
         <meta name="robots" content="noIndex, noFollow" />
         <!-- Breve descripción del sitio que se verá en los resultados de búsqueda -->
-        <meta name="description" content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110). Unidad Formativa UF1304, Elaboración de Plantillas y formularios" />
+        <meta
+            name="description"
+            content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110).  UF1306.- Pruebas de funcionalidades y optimización de páginas web" />
 
         <!-- Utilícese una hoja de estilos Normalize -->
         <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css" />
@@ -20,24 +22,30 @@
         <!-- Google Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
-
-        <!-- Hover.css de ianlunn.github.io -->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+            rel="stylesheet" />
 
         <!-- Ruta a nuestras hojas de estilos -->
-        <link rel="stylesheet" href="../assets/css/visibilidad.css" />
-        <link rel="stylesheet" href="../assets/css/vars.css" />
-        <link rel="stylesheet" href="../assets/css/transitions.css" />
-        <link rel="stylesheet" href="../assets/css/images.css" />
-        <link rel="stylesheet" href="../assets/css/carrousel.css" />
+        <link rel="stylesheet" href="../../assets/css/visibilidad.css" />
+        <link rel="stylesheet" href="../../assets/css/vars.css" />
+        <!-- <link rel="stylesheet" href="../../assets/css/transitions.css" /> -->
+        <link rel="stylesheet" href="../../assets/css/images.css" />
+        <!-- <link rel="stylesheet" href="../../assets/css/carrousel.css" /> -->
 
-        <link rel="stylesheet" href="../assets/css/typografia.css" />
-        <link rel="stylesheet" href="../assets/css/menu.css" />
-        <link rel="stylesheet" href="../assets/css/formularios.css" />
-        <link rel="stylesheet" href="../assets/css/estilos.css" />
+        <link rel="stylesheet" href="../../assets/css/typografia.css" />
+        <link rel="stylesheet" href="../../assets/css/menu.css" />
+        <link rel="stylesheet" href="../../assets/css/formularios.css" />
+        <link rel="stylesheet" href="../../assets/css/footer.css" />
+        <link rel="stylesheet" href="../../assets/css/estilos.css" />
+
+        <!-- <link rel="stylesheet" href="../../assets/css/estructura.css" /> -->
+        <!-- <link rel="stylesheet" href="../../assets/css/etiquetas.css" /> -->
+        <!-- <link rel="stylesheet" href="../../assets/css/ejercicios-indice.css" /> -->
+        <!-- <link rel="stylesheet" href="../../assets/css/ejercicios.css" /> -->
 
         <!-- Título de la pestaña del navegador -->
-        <title>Plantillas y formularios | Contacto</title>
+        <title>Validación de Formularios | UF1306</title>
     </head>
 
     <body>
@@ -45,15 +53,15 @@
         <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
 
         <main class="agua">
-            <section>
+            <section class="ejercicios-js">
                 <header class="img-before portada">
-                    <h2>Formularios</h2>
+                    <h2>Formulario de inscripción</h2>
                 </header>
 
-                <article>
-                    <h3>Formularios varios</h3>
+                <article class="cuestionario">
+                    <h3>Validación de formulario</h3>
 
-                    <form action="../pages/enviado.html" method="get" class="form" enctype="multipart/form-data">
+                    <form action="../../pages/enviado.html" method="get" class="form" enctype="multipart/form-data">
                         <fieldset>
                             <legend>Formulario de inscripción a un curso</legend>
 
@@ -66,7 +74,14 @@
                                     </li>
                                     <li>
                                         <label for="precio-vivienda">Elige un precio de vivienda:</label>
-                                        <input type="range" name="precio-vivienda" id="precio-vivienda" min="20000" step="5000" max="750000" value="100000" />
+                                        <input
+                                            type="range"
+                                            name="precio-vivienda"
+                                            id="precio-vivienda"
+                                            min="20000"
+                                            step="5000"
+                                            max="750000"
+                                            value="100000" />
                                         <output for="precio-vivienda"></output>
                                     </li>
                                 </ul>
@@ -107,11 +122,19 @@
                                         <label for="interes-3">Diseño Gráfico</label>
                                     </li>
                                     <li>
-                                        <input type="checkbox" name="temas[]" id="interes-4" value="Inteligencia Artificial" />
+                                        <input
+                                            type="checkbox"
+                                            name="temas[]"
+                                            id="interes-4"
+                                            value="Inteligencia Artificial" />
                                         <label for="interes-4">Inteligencia Artificial</label>
                                     </li>
                                     <li>
-                                        <input type="checkbox" name="temas[]" id="interes-5" value="Marketing Digital" />
+                                        <input
+                                            type="checkbox"
+                                            name="temas[]"
+                                            id="interes-5"
+                                            value="Marketing Digital" />
                                         <label for="interes-5">Marketing Digital</label>
                                     </li>
                                 </ul>
@@ -188,6 +211,6 @@
             </section>
         </main>
         <footer id="footer"></footer>
-        <script type="module" src="../assets/js/includes.html.js"></script>
+        <script type="module" src="../../assets/js/includes.html.js"></script>
     </body>
 </html>

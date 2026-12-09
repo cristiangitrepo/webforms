@@ -10,7 +10,9 @@
         <!-- Indéxame NO y sígueme NO -->
         <meta name="robots" content="noIndex, noFollow" />
         <!-- Breve descripción del sitio que se verá en los resultados de búsqueda -->
-        <meta name="description" content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110). Unidad Formativa UF1304, Elaboración de Plantillas y formularios" />
+        <meta
+            name="description"
+            content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110).  UF1306.- Pruebas de funcionalidades y optimización de páginas web" />
 
         <!-- Utilícese una hoja de estilos Normalize -->
         <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css" />
@@ -20,25 +22,30 @@
         <!-- Google Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
-
-        <!-- Hover.css de ianlunn.github.io -->
-        <!-- <link rel="stylesheet" href="../assets/css/hover.css" /> -->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+            rel="stylesheet" />
 
         <!-- Ruta a nuestras hojas de estilos -->
-        <link rel="stylesheet" href="../assets/css/visibilidad.css" />
-        <link rel="stylesheet" href="../assets/css/vars.css" />
-        <link rel="stylesheet" href="../assets/css/transitions.css" />
-        <link rel="stylesheet" href="../assets/css/images.css" />
-        <link rel="stylesheet" href="../assets/css/carrousel.css" />
+        <link rel="stylesheet" href="../../assets/css/visibilidad.css" />
+        <link rel="stylesheet" href="../../assets/css/vars.css" />
+        <!-- <link rel="stylesheet" href="../../assets/css/transitions.css" /> -->
+        <link rel="stylesheet" href="../../assets/css/images.css" />
+        <!-- <link rel="stylesheet" href="../../assets/css/carrousel.css" /> -->
 
-        <link rel="stylesheet" href="../assets/css/typografia.css" />
-        <link rel="stylesheet" href="../assets/css/menu.css" />
-        <link rel="stylesheet" href="../assets/css/formularios.css" />
-        <link rel="stylesheet" href="../assets/css/estilos.css" />
+        <link rel="stylesheet" href="../../assets/css/typografia.css" />
+        <link rel="stylesheet" href="../../assets/css/menu.css" />
+        <link rel="stylesheet" href="../../assets/css/formularios.css" />
+        <link rel="stylesheet" href="../../assets/css/footer.css" />
+        <link rel="stylesheet" href="../../assets/css/estilos.css" />
+
+        <!-- <link rel="stylesheet" href="../../assets/css/estructura.css" /> -->
+        <!-- <link rel="stylesheet" href="../../assets/css/etiquetas.css" /> -->
+        <!-- <link rel="stylesheet" href="../../assets/css/ejercicios-indice.css" /> -->
+        <!-- <link rel="stylesheet" href="../../assets/css/ejercicios.css" /> -->
 
         <!-- Título de la pestaña del navegador -->
-        <title>UF1304 | Formularios</title>
+        <title>Validación de Formularios | UF1306</title>
     </head>
 
     <body>
@@ -47,11 +54,14 @@
         <main class="agua">
             <section>
                 <header class="img-before portada">
-                    <h2>Formularios HTMl5</h2>
+                    <h2>Formularios varios</h2>
                 </header>
                 <article>
-                    <h3>El atributo <code>pattern</code></h3>
-                    <form class="form" action="../pages/enviado.html" method="post" enctype="multipart/form-data">
+                    <h3>
+                        El atributo &nbsp;
+                        <code>pattern</code>
+                    </h3>
+                    <form class="form" action="../../pages/enviado.html" method="post" enctype="multipart/form-data">
                         <!-- 
                         ==================================================================
                         NIVEL 1: PATRONES BÁSICOS
@@ -74,7 +84,14 @@
                                         - {3,} = repetir entre 3 e infinitas veces. 
                                         - maxlenght impide escribir más de 50 caracteres
                                     -->
-                                    <input type="text" id="nombre" name="nombre" pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑüÜçÇ\- ]{3,}" title="El nombre sólo debe contener letras, espacios en blanco o guión normal" maxlength="50" value="Pepe" />
+                                    <input
+                                        type="text"
+                                        id="nombre"
+                                        name="nombre"
+                                        pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑüÜçÇ\- ]{3,}"
+                                        title="El nombre sólo debe contener letras, espacios en blanco o guión normal"
+                                        maxlength="50"
+                                        placeholder="Tu nombre y apellido/s" />
                                 </li>
                                 <li>
                                     <label for="cp">Código postal</label>
@@ -88,7 +105,13 @@
                                             - ( | ) = alternativa: del 01 al 09 ó del 10 al 49 ó del 50 al 52
                                             - [0-9]{3} = los tres dígitos restantes del 000 al 999
                                     -->
-                                    <input type="text" id="cp" name="cp" pattern="(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}" title="Introduzca sólo los 5 números de su código postal" value="27003" />
+                                    <input
+                                        type="text"
+                                        id="cp"
+                                        name="cp"
+                                        pattern="(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}"
+                                        title="Introduzca sólo los 5 números de su código postal"
+                                        placeholder="P.ej. 27003" />
                                 </li>
                                 <li>
                                     <label for="movil">Teléfono móvil</label>
@@ -101,7 +124,13 @@
                                             - [67] = 1er dígito: 6 ó 7
                                             - [0-9]{8} = 8 dígitos más = del 00000000 al 99999999
                                     -->
-                                    <input type="tel" id="movil" name="movil" title="El número del teléfono movil español deben ser los 9 dígitos sin espacios ni guiones" pattern="[6-7]{1}[0-9]{8}" value="666777999" />
+                                    <input
+                                        type="tel"
+                                        id="movil"
+                                        name="movil"
+                                        title="El número del teléfono movil español deben ser los 9 dígitos sin espacios ni guiones"
+                                        pattern="[6-7]{1}[0-9]{8}"
+                                        placeholder="Un móvil de contacto" />
                                 </li>
                                 <li>
                                     <label for="color">Color hexadecimal</label>
@@ -113,7 +142,13 @@
                                             - # = Almohadillas es el 1er dígito, sí o si, seguido de 
                                             - [0-9a-fA-F]{6} Seguido de 6 alfanuméricos en mayúsc. o minúsc. del 0 a la F = del 000000 a FFFFFF
                                     -->
-                                    <input type="text" id="color" name="color" title="El código de color debe comenzar con '#' y contener los 6 dígitos de color" pattern="#[0-9a-fA-F]{6}" value="#000000" />
+                                    <input
+                                        type="text"
+                                        id="color"
+                                        name="color"
+                                        title="El código de color debe comenzar con '#' y contener los 6 dígitos de color"
+                                        pattern="#[0-9a-fA-F]{6}"
+                                        placeholder="#000000" />
                                 </li>
                             </ul>
                         </fieldset>
@@ -138,7 +173,13 @@
                                             - \d{8} = [0-9]{8} = Primeros 8 dígitos del 0 al 9, del 0000000 al 99999999, seguido de 
                                             - [A-Z]{1} = Una letra mayúscula de la A a la Z
                                     -->
-                                    <input type="text" id="dni" name="dni" title="El DNI debe ser el número sin espacios ni puntos ni guiones y la letra en mayúscula" pattern="\d{8}[A-Z]{1}" value="12345678L" />
+                                    <input
+                                        type="text"
+                                        id="dni"
+                                        name="dni"
+                                        title="El DNI debe ser el número sin espacios ni puntos ni guiones y la letra en mayúscula"
+                                        pattern="\d{8}[A-Z]{1}"
+                                        placeholder="12345678L" />
                                 </li>
                                 <li>
                                     <label for="matricula">Matrícula de coche</label>
@@ -152,7 +193,13 @@
                                             - [\s\-]? = ( |-)? = Un espacio en blanco ó un guión normal ó nada (Cómodín ? indica cero o una veces), seguido de 
                                             - [BCDFGHJKLMNPRSTVWXYZ]{3} = Las cualquiera de esas letras 3 veces
                                     -->
-                                    <input type="text" id="matricula" name="matricula" title="La matrícula debe ser los 4 dígitos y las 3 letras en mayúsculas, separados entre sí con espacio o guión o todo junto" pattern="\d{4}[\s\-]?[BCDFGHJKLMNPRSTVWXYZ]{3}" value="1234BCD" />
+                                    <input
+                                        type="text"
+                                        id="matricula"
+                                        name="matricula"
+                                        title="La matrícula debe ser los 4 dígitos y las 3 letras en mayúsculas, separados entre sí con espacio o guión o todo junto"
+                                        pattern="\d{4}[\s\-]?[BCDFGHJKLMNPRSTVWXYZ]{3}"
+                                        placeholder="1234BCD" />
                                 </li>
                                 <li>
                                     <label for="hora">Hora (24 h)</label>
@@ -166,7 +213,13 @@
                                                 - El primer dígito 0 o 1 mas 
 
                                     -->
-                                    <input type="text" id="hora" name="hora" title="Formato HH:MM entre 00:00 y 23:59" pattern="([01][0-9]|2[0123]):[0-5][0-9]" value="15:00" />
+                                    <input
+                                        type="text"
+                                        id="hora"
+                                        name="hora"
+                                        title="Formato HH:MM entre 00:00 y 23:59"
+                                        pattern="([01][0-9]|2[0123]):[0-5][0-9]"
+                                        placeholder="15:00" />
                                 </li>
                                 <li>
                                     <label for="precio">Precio en euros</label>
@@ -178,7 +231,16 @@
                                         El atributo inputmode="decimal" indica al navegador que active el teclado numérico
 
                                     -->
-                                    <input type="number" id="precio" name="precio" inputmode="decimal" title="El precio tiene un máximo de 2 decimales separado con un punto. Sin espacios ni símbolo de moneda" min="0.01" step="0.01" max="1000000" value="50" />
+                                    <input
+                                        type="number"
+                                        id="precio"
+                                        name="precio"
+                                        inputmode="decimal"
+                                        title="El precio tiene un máximo de 2 decimales separado con un punto. Sin espacios ni símbolo de moneda"
+                                        min="0.01"
+                                        step="0.01"
+                                        max="1000000"
+                                        placeholder="50" />
                                 </li>
                             </ul>
                         </fieldset>
@@ -202,7 +264,7 @@
                                     -->
                                     <!-- <input type="text" id="fecha" name="fecha" title="Formato dd/mm/aaaa. Ejemplo: 04/11/2026" pattern="([012][0-9]|3[01])/(0[1-9]|1][012])/([12][09]{3})" /> -->
 
-                                    <input type="date" min="1900-01-01" max="2028-01-01" value="2026-01-01" />
+                                    <input type="date" min="1900-01-01" max="2028-01-01" />
                                 </li>
                                 <li>
                                     <label for="usuario">Nombre de usuario</label>
@@ -212,7 +274,13 @@
                                         - Debe empezar por una letra minúscula
                                         - Después solo letras minúsculas, números o guion bajo.
                                     -->
-                                    <input type="text" id="usuario" name="usuario" title="4 a 16 caracteres, empieza por letra; solo letras, números y _" pattern="[a-z][0-9a-z_]{3,15}" value="pepe26" />
+                                    <input
+                                        type="text"
+                                        id="usuario"
+                                        name="usuario"
+                                        title="4 a 16 caracteres, empieza por letra; solo letras, números y _"
+                                        pattern="[a-z][0-9a-z_]{3,15}"
+                                        placeholder="pepe26" />
                                 </li>
                                 <li>
                                     <label for="pass">Contraseña</label>
@@ -236,7 +304,15 @@
                                     <input type="password" id="clave" name="clave" 
                                         title="Mínimo 8 caracteres con al menos una minúscula, una mayúscula y un número" /> 
                                     -->
-                                    <input type="password" name="pass" id="pass" minlength="8" maxlength="26" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}" title="La contraseña debe tener entre 8 y 26 caracteres, al menos una minúscula, una mayúscula y un número." value="aAbBcC12@" />
+                                    <input
+                                        type="password"
+                                        name="pass"
+                                        id="pass"
+                                        minlength="8"
+                                        maxlength="26"
+                                        pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}"
+                                        title="La contraseña debe tener entre 8 y 26 caracteres, al menos una minúscula, una mayúscula y un número."
+                                        placeholder="aAbBcC12@" />
                                 </li>
                                 <li>
                                     <label for="iban">IBAN español</label>
@@ -248,7 +324,13 @@
                                         VÁLIDOS: ES9121000418450200051332 | ES91 2100 0418 4502 0005 1332
                                         INVÁLIDOS: FR9121000418450200051332 | ES91 2100 
                                     -->
-                                    <input type="text" id="iban" name="iban" title="Escriba el código IBAN" pattern="ES[0-9]{2}-[0-9]{4}-[0-9]{4}-[0-9]{2}-[0-9]{10}" value="ES91-2100-0418-45-0200051332" />
+                                    <input
+                                        type="text"
+                                        id="iban"
+                                        name="iban"
+                                        title="Escriba el código IBAN"
+                                        pattern="ES[0-9]{2}-[0-9]{4}-[0-9]{4}-[0-9]{2}-[0-9]{10}"
+                                        placeholder="ES91-2100-0418-45-0200051332" />
                                 </li>
                             </ul>
                         </fieldset>
@@ -265,7 +347,7 @@
                 </article>
                 <article>
                     <h3>Formulario de Préstamo Personal</h3>
-                    <form class="form" action="../pages/enviado.html" method="get" enctype="multipart/form-data">
+                    <form class="form" action="../../pages/enviado.html" method="get" enctype="multipart/form-data">
                         <!-- Campo oculto: tipo de solicitud -->
                         <input type="hidden" name="tipo" value="prestamo-personal" />
 
@@ -278,7 +360,10 @@
 
                             <ul>
                                 <li>
-                                    <label for="dninie">DNI ó NIE <sup>*</sup></label>
+                                    <label for="dninie">
+                                        DNI ó NIE
+                                        <sup>*</sup>
+                                    </label>
 
                                     <!-- 
                                         PISTA:
@@ -288,11 +373,22 @@
                                         PATTERN
                                         [0-9X-Z]\d{7}[A-Z]
                                     -->
-                                    <input type="text" id="dninie" name="dninie" placeholder="12345678Z" maxlength="9" pattern="[0-9X-Z]\d{7}[A-Z]" title="Introduzca un DNI o NIE válido. Sólo números y letra en mayúsculas. Sin espacios, ni puntos, ni guiones" required />
+                                    <input
+                                        type="text"
+                                        id="dninie"
+                                        name="dninie"
+                                        placeholder="12345678Z"
+                                        maxlength="9"
+                                        pattern="[0-9X-Z]\d{7}[A-Z]"
+                                        title="Introduzca un DNI o NIE válido. Sólo números y letra en mayúsculas. Sin espacios, ni puntos, ni guiones"
+                                        required />
                                 </li>
 
                                 <li>
-                                    <label for="nome">Nombre <sup>*</sup></label>
+                                    <label for="nome">
+                                        Nombre
+                                        <sup>*</sup>
+                                    </label>
 
                                     <!-- 
                                         PISTA:
@@ -301,11 +397,22 @@
                                         PATTERN
                                         [a-zA-ZáéíóúÁÉÍÓÚñÑüÜçÇ ]{2,}
                                     -->
-                                    <input type="text" id="nome" name="nome" maxlength="30" placeholder="Nombre" pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑüÜçÇ ]{2,}" title="Escriba su nombre tal y como aparece en su DNI o NIE" required />
+                                    <input
+                                        type="text"
+                                        id="nome"
+                                        name="nome"
+                                        maxlength="30"
+                                        placeholder="Nombre"
+                                        pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑüÜçÇ ]{2,}"
+                                        title="Escriba su nombre tal y como aparece en su DNI o NIE"
+                                        required />
                                 </li>
 
                                 <li>
-                                    <label for="apellido1">1er APELLIDO<sup>*</sup></label>
+                                    <label for="apellido1">
+                                        1er APELLIDO
+                                        <sup>*</sup>
+                                    </label>
 
                                     <!-- 
                                         PISTA:
@@ -314,7 +421,16 @@
                                         PATTERN
                                         [a-zA-ZáéíóúÁÉÍÓÚñÑüÜçÇ\- ]{2,}"
                                     -->
-                                    <input type="text" id="apellido1" placeholder="Primer Apellido" name="apellido1" minlength="2" maxlength="60" pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑüÜçÇ\- ]{2,}" title="Escriba su primer apellido tal y como aparece en su DNI o NIE" required />
+                                    <input
+                                        type="text"
+                                        id="apellido1"
+                                        placeholder="Primer Apellido"
+                                        name="apellido1"
+                                        minlength="2"
+                                        maxlength="60"
+                                        pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑüÜçÇ\- ]{2,}"
+                                        title="Escriba su primer apellido tal y como aparece en su DNI o NIE"
+                                        required />
                                 </li>
 
                                 <li>
@@ -327,22 +443,43 @@
                                         PATTERN
                                         [a-zA-ZáéíóúÁÉÍÓÚñÑüÜçÇ\- ]{2,}"
                                     -->
-                                    <input type="text" id="apellido2" name="apellido2" placeholder="Segundo Apellido" minlength="2" maxlength="60" pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑüÜçÇ\- ]{2,}" title="Escriba su segundo apellido tal y como aparece en su DNI o NIE" />
+                                    <input
+                                        type="text"
+                                        id="apellido2"
+                                        name="apellido2"
+                                        placeholder="Segundo Apellido"
+                                        minlength="2"
+                                        maxlength="60"
+                                        pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑüÜçÇ\- ]{2,}"
+                                        title="Escriba su segundo apellido tal y como aparece en su DNI o NIE" />
                                 </li>
 
                                 <li>
-                                    <label for="fnacimiento">Fecha de nacimiento <sup>*</sup></label>
+                                    <label for="fnacimiento">
+                                        Fecha de nacimiento
+                                        <sup>*</sup>
+                                    </label>
 
                                     <!-- 
                                         INPUT HTML5: date.
                                         Debe ser una fecha comprendida entre 18 y 100 años.
                                         min y max son restricciones de fecha, no patrones.
                                     -->
-                                    <input type="date" id="fnacimiento" name="fnacimiento" min="1926-01-01" max="2008-01-01" title="Marque la fecha de nacimiento que aparece en su DNI o NIE" required />
+                                    <input
+                                        type="date"
+                                        id="fnacimiento"
+                                        name="fnacimiento"
+                                        min="1926-01-01"
+                                        max="2008-01-01"
+                                        title="Marque la fecha de nacimiento que aparece en su DNI o NIE"
+                                        required />
                                 </li>
 
                                 <li>
-                                    <label for="estadoCivil">Estado civil <sup>*</sup></label>
+                                    <label for="estadoCivil">
+                                        Estado civil
+                                        <sup>*</sup>
+                                    </label>
 
                                     <select id="estadoCivil" name="estadoCivil" required>
                                         <option value="">-- Selecciona --</option>
@@ -391,7 +528,13 @@
                                         Fijo: comienza por 8 o 9.
                                         No admitir espacios ni prefijos internacionales.
                                     -->
-                                    <input type="tel" id="telefono" name="telefono" placeholder="600123456" maxlength="9" title="" />
+                                    <input
+                                        type="tel"
+                                        id="telefono"
+                                        name="telefono"
+                                        placeholder="600123456"
+                                        maxlength="9"
+                                        title="" />
                                 </li>
 
                                 <li>
@@ -402,7 +545,13 @@
                                         El navegador comprueba la estructura del correo.
                                         Completar con un pattern para una validación básica.
                                     -->
-                                    <input type="email" id="email" name="email" placeholder="usuario@dominio.es" pattern="" title="" />
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        placeholder="usuario@dominio.es"
+                                        pattern=""
+                                        title="" />
                                 </li>
 
                                 <li>
@@ -413,7 +562,13 @@
                                         El navegador comprueba que tenga formato de URL.
                                         Probar y mejorar con un pattern
                                     -->
-                                    <input type="url" id="web" name="web" placeholder="https://www.ejemplo.es" pattern="" title="" />
+                                    <input
+                                        type="url"
+                                        id="web"
+                                        name="web"
+                                        placeholder="https://www.ejemplo.es"
+                                        pattern=""
+                                        title="" />
                                 </li>
 
                                 <li>
@@ -432,7 +587,13 @@
                                         Al menos una mayúscula, una minúscula,
                                         un número y un carácter especial.
                                     -->
-                                    <input type="password" id="password" name="password" minlength="" maxlength="" title="" />
+                                    <input
+                                        type="password"
+                                        id="password"
+                                        name="password"
+                                        minlength=""
+                                        maxlength=""
+                                        title="" />
                                 </li>
                             </ul>
                         </fieldset>
@@ -476,7 +637,14 @@
                                         Los códigos postales españoles empiezan
                                         por un número entre 01 y 52.
                                     -->
-                                    <input type="text" id="cp" name="cp" placeholder="27001" minlength="" maxlength="" title="" />
+                                    <input
+                                        type="text"
+                                        id="cp"
+                                        name="cp"
+                                        placeholder="27001"
+                                        minlength=""
+                                        maxlength=""
+                                        title="" />
                                 </li>
 
                                 <li>
@@ -521,7 +689,13 @@
                                         de control numérico o alfabético.
                                         Formato habitual de CIF español.
                                     -->
-                                    <input type="text" id="cif" name="cif" placeholder="B12345678" maxlength="" title="" />
+                                    <input
+                                        type="text"
+                                        id="cif"
+                                        name="cif"
+                                        placeholder="B12345678"
+                                        maxlength=""
+                                        title="" />
                                 </li>
 
                                 <li>
@@ -564,7 +738,7 @@
                                     <label for="color">Color identificativo:</label>
 
                                     <!-- INPUT HTML5: color -->
-                                    <input type="color" id="color" name="color" value="#174c70" />
+                                    <input type="color" id="color" name="color" placeholder="#174c70" />
                                 </li>
                             </ul>
                         </fieldset>
@@ -650,7 +824,13 @@
                                     <label for="valoracion">Valoración de la oferta:</label>
 
                                     <!-- INPUT HTML5: range -->
-                                    <input type="range" id="valoracion" name="valoracion" min="0" max="10" value="5" />
+                                    <input
+                                        type="range"
+                                        id="valoracion"
+                                        name="valoracion"
+                                        min="0"
+                                        max="10"
+                                        placeholder="5" />
                                 </li>
                             </ul>
                         </fieldset>
@@ -672,7 +852,13 @@
                                         Dos cifras de control y veinte cifras de cuenta.
                                         El patrón valida el formato, no el dígito de control.
                                     -->
-                                    <input type="text" id="iban" name="iban" placeholder="ES9121000418450200051332" maxlength="" title="" />
+                                    <input
+                                        type="text"
+                                        id="iban"
+                                        name="iban"
+                                        placeholder="ES9121000418450200051332"
+                                        maxlength=""
+                                        title="" />
                                 </li>
 
                                 <li>
@@ -706,7 +892,11 @@
                                     <label for="dniArchivo">Copia del DNI:</label>
 
                                     <!-- INPUT CLÁSICO: file -->
-                                    <input type="file" id="dniArchivo" name="dniArchivo" accept=".pdf,.jpg,.jpeg,.png" />
+                                    <input
+                                        type="file"
+                                        id="dniArchivo"
+                                        name="dniArchivo"
+                                        accept=".pdf,.jpg,.jpeg,.png" />
                                 </li>
 
                                 <li>
@@ -780,6 +970,6 @@
             </section>
         </main>
         <footer id="footer"></footer>
-        <script type="module" src="../assets/js/includes.html.js"></script>
+        <script type="module" src="../../assets/js/includes.html.js"></script>
     </body>
 </html>
