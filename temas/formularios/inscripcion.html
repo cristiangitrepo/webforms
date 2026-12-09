@@ -61,7 +61,13 @@
                 <article class="cuestionario">
                     <h3>Validación de formulario</h3>
 
-                    <form action="../../pages/enviado.html" method="get" class="form" enctype="multipart/form-data">
+                    <form
+                        action="../../pages/enviado.html"
+                        method="get"
+                        class="form"
+                        enctype="multipart/form-data"
+                        id="form-inscripcion"
+                        novalidate>
                         <fieldset>
                             <legend>Formulario de inscripción a un curso</legend>
 
@@ -69,8 +75,19 @@
                                 <legend>Datos Personales</legend>
                                 <ul>
                                     <li>
+                                        <label for="nombre">Nombre</label>
+                                        <input
+                                            type="text"
+                                            name="nombre"
+                                            id="nombre"
+                                            autocomplete="given-name"
+                                            required />
+                                        <span class="error" id="error-nombre" role="alert"></span>
+                                    </li>
+                                    <li>
                                         <label for="edad">Edad</label>
-                                        <input type="number" name="edad" id="edad" min="18" max="120" />
+                                        <input type="number" name="edad" id="edad" min="18" max="120" required />
+                                        <span class="error" id="error-edad" role="alert"></span>
                                     </li>
                                     <li>
                                         <label for="precio-vivienda">Elige un precio de vivienda:</label>
@@ -83,6 +100,24 @@
                                             max="750000"
                                             value="100000" />
                                         <output for="precio-vivienda"></output>
+                                        <span class="error" id="error-precio-vivienda" role="alert"></span>
+                                    </li>
+                                </ul>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>¿Cuándo quieres empezar?</legend>
+                                <ul>
+                                    <li>
+                                        <label for="fecha-inicio">Fecha de inicio (dd/mm/aaaa)</label>
+                                        <input
+                                            type="text"
+                                            name="fecha-inicio"
+                                            id="fecha-inicio"
+                                            placeholder="dd/mm/aaaa"
+                                            inputmode="numeric"
+                                            required />
+                                        <span class="error" id="error-fecha-inicio" role="alert"></span>
                                     </li>
                                 </ul>
                             </fieldset>
@@ -105,6 +140,7 @@
                                         <label for="nivel-2">Avanzado</label>
                                     </li>
                                 </ul>
+                                <span class="error" id="error-nivel" role="alert"></span>
                             </fieldset>
                             <fieldset>
                                 <legend>¿Qué temas te interesan?</legend>
@@ -138,6 +174,7 @@
                                         <label for="interes-5">Marketing Digital</label>
                                     </li>
                                 </ul>
+                                <span class="error" id="error-temas" role="alert"></span>
                             </fieldset>
                             <fieldset>
                                 <legend>¿Tienes experiencia previa?</legend>
@@ -160,6 +197,7 @@
                                     <option value="2">Semipresencial</option>
                                     <option value="3">Teleformación</option>
                                 </select>
+                                <span class="error" id="error-modalidad" role="alert"></span>
                             </fieldset>
                             <fieldset>
                                 <legend>¿Qué dias tienes disponibilidad?</legend>
@@ -173,7 +211,7 @@
                                         <label for="dia-2">Martes</label>
                                     </li>
                                     <li>
-                                        <input type="checkbox" name="dias[]" id="dia-3" value="Miércoles" required />
+                                        <input type="checkbox" name="dias[]" id="dia-3" value="Miércoles" />
                                         <label for="dia-3">Miércoles</label>
                                     </li>
                                     <li>
@@ -185,9 +223,10 @@
                                         <label for="dia-5">Viernes</label>
                                     </li>
                                 </ul>
+                                <span class="error" id="error-dias" role="alert"></span>
                             </fieldset>
                             <fieldset>
-                                <legend>Cómo has conocido elcurso</legend>
+                                <legend>Cómo has conocido el curso</legend>
                                 <select name="referencias" required>
                                     <!-- <option value="" disabled selected>-- Seleccione una opción --</option> -->
                                     <option value="">-- Seleccione una opción --</option>
@@ -196,6 +235,7 @@
                                     <option value="3">Amigos o Familiares</option>
                                     <option value="4">Publicidad</option>
                                 </select>
+                                <span class="error" id="error-referencias" role="alert"></span>
                             </fieldset>
                         </fieldset>
                         <ul>
@@ -212,5 +252,6 @@
         </main>
         <footer id="footer"></footer>
         <script type="module" src="../../assets/js/includes.html.js"></script>
+        <script type="module" src="../../assets/js/formularios/inscripcion.js"></script>
     </body>
 </html>
