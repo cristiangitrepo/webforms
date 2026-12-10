@@ -50,7 +50,7 @@ function obtenerError(nombre) {
 // 5. Lee el nombre, muestra el resultado y responde si es válido
 function validarNombre() {
     const campo = document.querySelector("#nombre");
-    const salida = document.querySelector("#nombre-mensaje");
+    const salida = document.querySelector("#error-nombre");
 
     // Paso 1: leer lo escrito. trim() quita los espacios del principio y del final
     const nombre = campo.value.trim();
@@ -73,7 +73,7 @@ function validarNombre() {
 
 // 6. Borra el mensaje de validación
 function limpiarMensaje() {
-    document.querySelector("#nombre-mensaje").textContent = "";
+    document.querySelector("#error-nombre").textContent = "";
     document.querySelector("#nombre").removeAttribute("aria-invalid");
 }
 
@@ -102,6 +102,8 @@ function prepararFormulario() {
 }
 
 // 8. Punto de entrada del archivo
-export function iniciar() {
+function iniciar() {
     prepararFormulario();
 }
+
+iniciar();
