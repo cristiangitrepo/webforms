@@ -50,7 +50,7 @@ function obtenerError(nombre) {
 // 5. Lee el nombre, muestra el resultado y responde si es válido
 function validarNombre() {
     const campo = document.querySelector("#nombre");
-    const salida = document.querySelector("#error-nombre");
+    const salida = document.getElementById("errores");
 
     // Paso 1: leer lo escrito. trim() quita los espacios del principio y del final
     const nombre = campo.value.trim();
@@ -60,13 +60,13 @@ function validarNombre() {
 
     // Paso 3: si hay un error, mostrarlo y responder false
     if (error !== "") {
-        salida.textContent = error;
+        salida.value = error;
         campo.setAttribute("aria-invalid", "true"); // avisa a los lectores de pantalla
         return false;
     }
 
     // Paso 4: si no hay error, confirmarlo y responder true
-    salida.textContent = "Nombre correcto";
+    salida.value = "Nombre correcto";
     campo.setAttribute("aria-invalid", "false");
     return true;
 }
