@@ -40,7 +40,7 @@ function obtenerError(nombre) {
     }
 
     if (!tieneSoloLetras(nombre)) {
-        return "El nombre solo puede tener letras, espacios, guiones y apóstrofos";
+        return "El nombre solo puede tener letras, espacios, guiones y apóstrofes";
     }
 
     // Si llegamos aquí, no hay ningún error
@@ -71,6 +71,29 @@ function validarNombre() {
     return true;
 }
 
+function validarApellido() {
+    const campo = document.querySelector("#apellidos");
+    const salida = document.querySelector("#error-apellidos");
+
+    // Paso 1: leer lo escrito. trim() quita los espacios del principio y del final
+    const apellido = campo.value.trim();
+
+    // Paso 2: buscar errores
+    const error = obtenerError(apellido);
+
+    // Paso 3: si hay un error, mostrarlo y responder false
+    if (error !== "") {
+        salida.textContent = error;
+        campo.setAttribute("aria-invalid", "true"); // avisa a los lectores de pantalla
+        return false;
+    }
+
+    // Paso 4: si no hay error, confirmarlo y responder true
+    salida.textContent = "Apellido correcto";
+    campo.setAttribute("aria-invalid", "false");
+    return true;
+}
+
 // 6. Borra el mensaje de validación
 function limpiarMensaje() {
     document.querySelector("#error-nombre").textContent = "";
@@ -81,10 +104,14 @@ function limpiarMensaje() {
 function prepararFormulario() {
     const formulario = document.querySelector("#form-inscripcion");
     const campo = document.querySelector("#nombre");
+    const campo2 = document.querySelector("#apellidos");
 
     // "blur": el usuario sale del campo
     campo.addEventListener("blur", () => {
         validarNombre();
+    });
+    campo2.addEventListener("blur", () => {
+        validarApellido();
     });
 
     // "submit": el usuario pulsa el botón de enviar
