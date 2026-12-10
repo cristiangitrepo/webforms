@@ -1,54 +1,107 @@
 // formularios/inscripcion.js
+// Valida el campo #nombre del formulario #form-inscripcion
 
-// 1. Escribe aquí las funciones de cada campo
-
-// 2. Funciones de ayuda (ya hechas)
-function leer(id) {
-    return document.querySelector(`#${id}`).value.trim();
+// 1. Comprueba si el campo está vacío
+function estaVacio(texto) {
+    // "" es un texto sin ningún carácter
+    return texto === "";
 }
 
-function comprobar(id, correcto, mensaje) {
-    const salida = document.querySelector(`#error-${id}`);
+// 2. Comprueba que tenga entre 2 y 50 caracteres
+function tieneLongitudCorrecta(texto) {
+    // length nos dice cuántos caracteres tiene el texto
+    return texto.length >= 2 && texto.length <= 50;
+}
 
-    if (!correcto && salida.textContent === "") {
-        salida.textContent = mensaje;
+// 3. Comprueba que solo tenga caracteres permitidos
+function tieneSoloLetras(texto) {
+    // Esto es una "expresión regular": un patrón que debe cumplir el texto
+    //   ^        empieza el texto
+    //   [ ... ]  lista de caracteres permitidos
+    //   a-z A-Z  letras sin acentos, minúsculas y mayúsculas
+    //   ' -      apóstrofo, espacio y guion (el guion va al final de la lista)
+    //   +        uno o más caracteres de la lista
+    //   $        termina el texto
+    const patron = /^[a-zA-ZáéíóúÁÉÍÓÚàèòÀÈÒïÏüÜñÑçÇ' -]+$/;
+
+    // test() responde true (cumple) o false (no cumple)
+    return patron.test(texto);
+}
+
+// 4. Decide qué error tiene el nombre
+function obtenerError(nombre) {
+    // Cada "return" termina la función: solo se devuelve el primer error
+    if (estaVacio(nombre)) {
+        return "El nombre es obligatorio";
     }
+
+    if (!tieneLongitudCorrecta(nombre)) {
+        return "El nombre debe tener entre 2 y 50 caracteres";
+    }
+
+    if (!tieneSoloLetras(nombre)) {
+        return "El nombre solo puede tener letras, espacios, guiones y apóstrofos";
+    }
+
+    // Si llegamos aquí, no hay ningún error
+    return "";
 }
 
-function limpiarErrores() {
-    document.querySelectorAll("#form-inscripcion .error").forEach((salida) => {
-        salida.textContent = "";
-    });
+// 5. Lee el nombre, muestra el resultado y responde si es válido
+function validarNombre() {
+    const campo = document.querySelector("#nombre");
+    const salida = document.querySelector("#nombre-mensaje");
+
+    // Paso 1: leer lo escrito. trim() quita los espacios del principio y del final
+    const nombre = campo.value.trim();
+
+    // Paso 2: buscar errores
+    const error = obtenerError(nombre);
+
+    // Paso 3: si hay un error, mostrarlo y responder false
+    if (error !== "") {
+        salida.textContent = error;
+        campo.setAttribute("aria-invalid", "true"); // avisa a los lectores de pantalla
+        return false;
+    }
+
+    // Paso 4: si no hay error, confirmarlo y responder true
+    salida.textContent = "Nombre correcto";
+    campo.setAttribute("aria-invalid", "false");
+    return true;
 }
 
-function validarFormulario() {
-    limpiarErrores();
-
-    // Añade aquí las comprobaciones de cada campo
+// 6. Borra el mensaje de validación
+function limpiarMensaje() {
+    document.querySelector("#nombre-mensaje").textContent = "";
+    document.querySelector("#nombre").removeAttribute("aria-invalid");
 }
 
-function iniciar() {
+// 7. Conecta las funciones con los eventos
+function prepararFormulario() {
     const formulario = document.querySelector("#form-inscripcion");
-    const otros = document.querySelector("#grupo-referencias-otros");
+    const campo = document.querySelector("#nombre");
 
+    // "blur": el usuario sale del campo
+    campo.addEventListener("blur", () => {
+        validarNombre();
+    });
+
+    // "submit": el usuario pulsa el botón de enviar
     formulario.addEventListener("submit", (evento) => {
-        validarFormulario();
-
-        // Si algún mensaje tiene texto, el formulario no se envía
-        const errores = formulario.querySelectorAll(".error");
-        if (Array.from(errores).some((salida) => salida.textContent !== "")) {
-            evento.preventDefault();
+        if (!validarNombre()) {
+            evento.preventDefault(); // si hay un error, el formulario no se envía
+            campo.focus(); // lleva el cursor al campo que hay que corregir
         }
     });
 
+    // "reset": el usuario pulsa el botón de borrar
     formulario.addEventListener("reset", () => {
-        limpiarErrores();
-        otros.hidden = true;
-    });
-
-    document.querySelector("#referencias").addEventListener("change", () => {
-        otros.hidden = leer("referencias") !== "5";
+        limpiarMensaje();
     });
 }
 
-iniciar();
+// 8. Punto de entrada del archivo
+export function iniciar() {
+    prepararFormulario();
+}
