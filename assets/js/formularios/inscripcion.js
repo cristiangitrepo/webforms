@@ -41,6 +41,7 @@ import { validarTelefono } from "./validar/validarTelefono.js";
 import { validarCp } from "./validar/validarCp.js";
 import { validarEmail } from "./validar/validarEmail.js";
 import { validarIgual } from "./validar/validarIgual.js";
+import { validarPassword } from "./validar/validarPassword.js";
 import { leer, estaVacio } from "./validar/utils.js";
 
 // ─────────────────────────────────────────────────────────────
@@ -64,6 +65,7 @@ const VALIDACIONES = [
     { clase: ".validar-cp", validar: validarCp }, // #cp
     { clase: ".validar-email", validar: validarEmail }, // #email, #email2
     { clase: ".validar-igual", validar: validarIgual }, // #email2, #password2
+    { clase: ".validar-password", validar: validarPassword }, // #password, #password2
 ];
 
 /**
