@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <!-- Juego de caracteres de casi todos los idiomas humanos (incluidos ñ, tildes ...) -->
+        <meta charset="utf-8" />
+        <!-- Escala inicial y renderizado _responsive_ por el ancho del dispositivo -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- Compatibilidad con Microsoft Explorer -->
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <!-- Indéxame NO y sígueme NO -->
+        <meta name="robots" content="noIndex, noFollow" />
+        <!-- Breve descripción del sitio que se verá en los resultados de búsqueda -->
+        <meta name="description" content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110).  UF1306.- Efectos especiales en páginas web" />
+
+        <!-- Favicon -->
+        <link rel="icon" type="image/svg+xml" href="../../assets/svg/logoCuadrado.svg" />
+
+        <!-- Utilícese una hoja de estilos Normalize -->
+        <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css" />
+
+        <!-- Hojas de estilos de terceros -->
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+
+        <!-- Ruta a nuestras hojas de estilos -->
+        <link rel="stylesheet" href="../../assets/css/visibilidad.css" />
+        <link rel="stylesheet" href="../../assets/css/vars.css" />
+        <link rel="stylesheet" href="../../assets/css/images.css" />
+
+        <link rel="stylesheet" href="../../assets/css/typografia.css" />
+        <link rel="stylesheet" href="../../assets/css/menu.css" />
+        <!-- <link rel="stylesheet" href="../../assets/css/formularios.css" /> -->
+        <link rel="stylesheet" href="../../assets/css/footer.css" />
+        <link rel="stylesheet" href="../../assets/css/estilos.css" />
+        <!-- marioValidaciones: juego retro paralelo a la validación (opcional) -->
+        <link rel="stylesheet" href="../../assets/css/marioValidaciones.css" />
+
+        <!-- Atropos -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.css" />
+
+        <style>
+            .my-atropos {
+                /* width: min(100%, 500px); */
+                aspect-ratio: 16 / 9;
+                margin-inline: auto;
+            }
+
+            .my-atropos .fondo {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        </style>
+
+        <script type="module">
+            import Atropos from "https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.mjs";
+
+            document.querySelectorAll(".mi-atropos").forEach((el) => {
+                Atropos({ el, activeOffset: 40, rotateTouch: "scroll-y" });
+            });
+        </script>
+
+        <script type="module">
+            import Atropos from "https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.mjs";
+
+            Atropos({
+                el: ".my-atropos",
+                activeOffset: 40,
+                rotateTouch: "scroll-y",
+            });
+        </script>
+
+        <!-- Título de la pestaña del navegador -->
+        <title>Efectos con imágenes | UF1306</title>
+    </head>
+
+    <body>
+        <header id="header"></header>
+        <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
+
+        <main class="agua">
+            <section class="ejercicios-js">
+                <header class="img-before portada">
+                    <h2>Imágenes</h2>
+                </header>
+
+                <article class="atropos">
+                    <h3 class="pechado">Paralaje 3D por capas al pasar el ratón o el dedo</h3>
+
+                    <!-- main Atropos container (required), add your custom class here -->
+                    <div class="atropos my-atropos">
+                        <!-- scale container (required) -->
+                        <div class="atropos-scale">
+                            <!-- rotate container (required) -->
+                            <div class="atropos-rotate">
+                                <!-- inner container (required) -->
+                                <div class="atropos-inner">
+                                    <!-- put your custom content here -->
+                                    <img src="../../assets/img/libertad-large.webp" alt="fondo" alt="Lo que sea" class="fondo" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="galeria-flex">
+                    <h3>Galería de imágenes</h3>
+                    <p>Parrilla de imágenes con Flexbox</p>
+
+                    <ul class="galeria">
+                        <li>
+                            <figure class="img-before diapositiva-1">
+                                <figcaption>Foto 1</figcaption>
+                            </figure>
+                        </li>
+
+                        <li>
+                            <figure class="img-before diapositiva-2">
+                                <figcaption>Foto 2</figcaption>
+                            </figure>
+                        </li>
+
+                        <li>
+                            <figure class="img-before diapositiva-3">
+                                <figcaption>Foto 3</figcaption>
+                            </figure>
+                        </li>
+
+                        <li>
+                            <figure class="img-before diapositiva-4">
+                                <figcaption>Foto 4</figcaption>
+                            </figure>
+                        </li>
+
+                        <li>
+                            <figure class="img-before diapositiva-5">
+                                <figcaption>Foto 5</figcaption>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure class="img-before diapositiva-1">
+                                <figcaption>Foto 1</figcaption>
+                            </figure>
+                        </li>
+
+                        <li>
+                            <figure class="img-before diapositiva-2">
+                                <figcaption>Foto 2</figcaption>
+                            </figure>
+                        </li>
+
+                        <li>
+                            <figure class="img-before diapositiva-3">
+                                <figcaption>Foto 3</figcaption>
+                            </figure>
+                        </li>
+
+                        <li>
+                            <figure class="img-before diapositiva-4">
+                                <figcaption>Foto 4</figcaption>
+                            </figure>
+                        </li>
+
+                        <li>
+                            <figure class="img-before diapositiva-5">
+                                <figcaption>Foto 5</figcaption>
+                            </figure>
+                        </li>
+                    </ul>
+                </article>
+            </section>
+        </main>
+        <footer id="footer"></footer>
+        <script type="module" src="../../assets/js/includes.html.js"></script>
+        <script type="module" src="../../assets/js/formularios/inscripcion.js"></script>
+        <!-- marioValidaciones: borrando esta línea, el juego desaparece -->
+        <!-- <script type="module" src="../../assets/js/formularios/marioValidaciones/marioValidaciones.js"></script> -->
+    </body>
+</html>
