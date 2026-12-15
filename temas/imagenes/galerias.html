@@ -54,6 +54,20 @@
                 height: 100%;
                 object-fit: cover;
             }
+            .my-atropos .figura {
+                position: absolute;
+                left: 30%;
+                bottom: 10%;
+                width: 40%;
+            }
+
+            .my-atropos .titulo {
+                position: absolute;
+                inset: 10% 0 auto;
+                margin: 0;
+                text-align: center;
+                color: white;
+            }
         </style>
 
         <script type="module">
@@ -100,7 +114,9 @@
                                 <!-- inner container (required) -->
                                 <div class="atropos-inner">
                                     <!-- put your custom content here -->
-                                    <img src="../../assets/img/libertad-large.webp" alt="fondo" alt="Lo que sea" class="fondo" />
+                                    <img src="../../assets/img/libertad-large.webp" alt="fondo" alt="Lo que sea" class="fondo" data-atropos-offset="5" />
+                                    <img src="../../assets/svg/logo.svg" alt="" class="figura" />
+                                    <p class="titulo" data-atropos-offset="10">Mi título</p>
                                 </div>
                             </div>
                         </div>
