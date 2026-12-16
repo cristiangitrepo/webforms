@@ -1,0 +1,1024 @@
+{
+    "meta": {
+        "formulario": "temas/formularios/inscripcion.html",
+        "formId": "form-inscripcion",
+        "exito": "pages/enviado.html",
+        "fallo": "temas/formularios/pruebas/inscripcion-pruebas-informe.html",
+        "descripcion": "Batería ampliada de datos ERRÓNEOS para automatizar la validación del formulario de inscripción (UF1306).",
+        "nota": "Los mensajes deben coincidir con validarTexto/Dni/Telefono/Cp/Email/Igual/Password."
+    },
+    "casos": [
+        {
+            "id": "T01",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Nombre vacío",
+            "valor": "",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": "mensaje inventado"
+        },
+        {
+            "id": "T02",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Nombre 1 carácter",
+            "valor": "A",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": "debe tener entre 2 y 50 caracteres"
+        },
+        {
+            "id": "T03",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Nombre con dígitos",
+            "valor": "Ana3",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": "solo puede tener letras del alfabeto latino, espacios, guiones y apóstrofos"
+        },
+        {
+            "id": "T04",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Empieza por guion",
+            "valor": "-Ana",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": "debe empezar por una letra"
+        },
+        {
+            "id": "T05",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Termina en guion",
+            "valor": "Ana-",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": "debe terminar en una letra"
+        },
+        {
+            "id": "T06",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Doble espacio",
+            "valor": "Ana  López",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": "no puede tener dos espacios, guiones o apóstrofos seguidos"
+        },
+        {
+            "id": "T07",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Triple letra",
+            "valor": "Aaaana",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": "no puede repetir la misma letra tres veces seguidas"
+        },
+        {
+            "id": "T08",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Símbolos no permitidos",
+            "valor": "Ana!",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": "solo puede tener letras del alfabeto latino, espacios, guiones y apóstrofos"
+        },
+        {
+            "id": "T09",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Solo espacios",
+            "valor": "   ",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": "campo obligatorio"
+        },
+        {
+            "id": "T10",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Doble guion",
+            "valor": "Ana--Maria",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": "no puede tener dos espacios, guiones o apóstrofos seguidos"
+        },
+        {
+            "id": "T11",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Apóstrofo doble",
+            "valor": "O''Connor",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": "no puede tener dos espacios, guiones o apóstrofos seguidos"
+        },
+        {
+            "id": "T12",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Termina en apóstrofo",
+            "valor": "Ana'",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": "debe terminar en una letra"
+        },
+        {
+            "id": "T13",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Empieza por apóstrofo",
+            "valor": "'Ana",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": "debe empezar por una letra"
+        },
+        {
+            "id": "T14",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Números en medio",
+            "valor": "Ma3ria",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": "solo puede tener letras del alfabeto latino, espacios, guiones y apóstrofos"
+        },
+        {
+            "id": "T15",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Arroba",
+            "valor": "Ana@",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": "solo puede tener letras del alfabeto latino, espacios, guiones y apóstrofos"
+        },
+        {
+            "id": "A01",
+            "campo": "apellidos",
+            "clase": "validar-texto",
+            "descripcion": "Apellidos vacíos",
+            "valor": "",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 80
+            },
+            "mensajeEsperado": "campo obligatorio"
+        },
+        {
+            "id": "A02",
+            "campo": "apellidos",
+            "clase": "validar-texto",
+            "descripcion": "Apellidos con número",
+            "valor": "García2",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 80
+            },
+            "mensajeEsperado": "solo puede tener letras del alfabeto latino, espacios, guiones y apóstrofos"
+        },
+        {
+            "id": "A03",
+            "campo": "apellidos",
+            "clase": "validar-texto",
+            "descripcion": "Apellidos cortos",
+            "valor": "G",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 80
+            },
+            "mensajeEsperado": "debe tener entre 2 y 80 caracteres"
+        },
+        {
+            "id": "A04",
+            "campo": "apellidos",
+            "clase": "validar-texto",
+            "descripcion": "Triple letra apellidos",
+            "valor": "Martinnn",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 80
+            },
+            "mensajeEsperado": "no puede repetir la misma letra tres veces seguidas"
+        },
+        {
+            "id": "A05",
+            "campo": "apellidos",
+            "clase": "validar-texto",
+            "descripcion": "Doble espacio apellidos",
+            "valor": "De  la Rosa",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 80
+            },
+            "mensajeEsperado": "no puede tener dos espacios, guiones o apóstrofos seguidos"
+        },
+        {
+            "id": "D01",
+            "campo": "dni",
+            "clase": "validar-dni",
+            "descripcion": "DNI vacío",
+            "valor": "",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "campo obligatorio"
+        },
+        {
+            "id": "D02",
+            "campo": "dni",
+            "clase": "validar-dni",
+            "descripcion": "DNI corto",
+            "valor": "1234567",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "debe tener 9 caracteres"
+        },
+        {
+            "id": "D02b",
+            "campo": "dni",
+            "clase": "validar-dni",
+            "descripcion": "9 chars formato inválido",
+            "valor": "1234567AA",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "debe ser un DNI (8 números y una letra) o un NIE (X, Y o Z, 7 números y una letra)"
+        },
+        {
+            "id": "D03",
+            "campo": "dni",
+            "clase": "validar-dni",
+            "descripcion": "Letra DNI incorrecta",
+            "valor": "12345678A",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "la letra no corresponde a ese número: revisa el número y la letra"
+        },
+        {
+            "id": "D04",
+            "campo": "dni",
+            "clase": "validar-dni",
+            "descripcion": "NIE letra incorrecta",
+            "valor": "X1234567A",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "la letra no corresponde a ese número: revisa el número y la letra"
+        },
+        {
+            "id": "D05",
+            "campo": "dni",
+            "clase": "validar-dni",
+            "descripcion": "Solo letras",
+            "valor": "ABCDEFGHI",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "debe ser un DNI (8 números y una letra) o un NIE (X, Y o Z, 7 números y una letra)"
+        },
+        {
+            "id": "D06",
+            "campo": "dni",
+            "clase": "validar-dni",
+            "descripcion": "DNI largo",
+            "valor": "123456789Z",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "debe tener 9 caracteres"
+        },
+        {
+            "id": "D07",
+            "campo": "dni",
+            "clase": "validar-dni",
+            "descripcion": "Prefijo NIE inválido",
+            "valor": "A1234567Z",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "debe ser un DNI (8 números y una letra) o un NIE (X, Y o Z, 7 números y una letra)"
+        },
+        {
+            "id": "D08",
+            "campo": "dni",
+            "clase": "validar-dni",
+            "descripcion": "DNI con espacio",
+            "valor": "1234567 8Z",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "debe tener 9 caracteres"
+        },
+        {
+            "id": "D09",
+            "campo": "dni",
+            "clase": "validar-dni",
+            "descripcion": "Otro DNI letra mala",
+            "valor": "87654321A",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "la letra no corresponde a ese número: revisa el número y la letra"
+        },
+        {
+            "id": "D10",
+            "campo": "dni",
+            "clase": "validar-dni",
+            "descripcion": "NIE Y letra mala",
+            "valor": "Y1234567A",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "la letra no corresponde a ese número: revisa el número y la letra"
+        },
+        {
+            "id": "TE01",
+            "campo": "telefono",
+            "clase": "validar-telefono",
+            "descripcion": "Teléfono vacío",
+            "valor": "",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "campo obligatorio"
+        },
+        {
+            "id": "TE02",
+            "campo": "telefono",
+            "clase": "validar-telefono",
+            "descripcion": "Empieza por 5",
+            "valor": "512345678",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "debe tener 9 dígitos y empezar por 6, 7, 8 o 9"
+        },
+        {
+            "id": "TE03",
+            "campo": "telefono",
+            "clase": "validar-telefono",
+            "descripcion": "8 dígitos",
+            "valor": "61234567",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "debe tener 9 caracteres"
+        },
+        {
+            "id": "TE04",
+            "campo": "telefono",
+            "clase": "validar-telefono",
+            "descripcion": "Con letra",
+            "valor": "61234567A",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "debe tener 9 dígitos y empezar por 6, 7, 8 o 9"
+        },
+        {
+            "id": "TE05",
+            "campo": "telefono",
+            "clase": "validar-telefono",
+            "descripcion": "Empieza por 0",
+            "valor": "012345678",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "debe tener 9 dígitos y empezar por 6, 7, 8 o 9"
+        },
+        {
+            "id": "TE06",
+            "campo": "telefono",
+            "clase": "validar-telefono",
+            "descripcion": "Con guiones",
+            "valor": "612-345-678",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "debe tener 9 caracteres"
+        },
+        {
+            "id": "TE07",
+            "campo": "telefono",
+            "clase": "validar-telefono",
+            "descripcion": "Con espacios",
+            "valor": "612 345 678",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "debe tener 9 caracteres"
+        },
+        {
+            "id": "TE08",
+            "campo": "telefono",
+            "clase": "validar-telefono",
+            "descripcion": "Internacional",
+            "valor": "+34612345678",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "debe tener 9 caracteres"
+        },
+        {
+            "id": "TE09",
+            "campo": "telefono",
+            "clase": "validar-telefono",
+            "descripcion": "Empieza por 1",
+            "valor": "123456789",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": "debe tener 9 dígitos y empezar por 6, 7, 8 o 9"
+        },
+        {
+            "id": "EM01",
+            "campo": "email",
+            "clase": "validar-email",
+            "descripcion": "Email vacío",
+            "valor": "",
+            "atributos": {
+                "required": true
+            },
+            "mensajeEsperado": "campo obligatorio"
+        },
+        {
+            "id": "EM02",
+            "campo": "email",
+            "clase": "validar-email",
+            "descripcion": "Sin @",
+            "valor": "usuariocorreo.es",
+            "atributos": {
+                "required": true
+            },
+            "mensajeEsperado": "debe tener la forma nombre@dominio.es"
+        },
+        {
+            "id": "EM03",
+            "campo": "email",
+            "clase": "validar-email",
+            "descripcion": "Solo usuario@",
+            "valor": "usuario@",
+            "atributos": {
+                "required": true
+            },
+            "mensajeEsperado": "debe tener la forma nombre@dominio.es"
+        },
+        {
+            "id": "EM04",
+            "campo": "email",
+            "clase": "validar-email",
+            "descripcion": "TLD 1 char",
+            "valor": "usuario@dominio.x",
+            "atributos": {
+                "required": true
+            },
+            "mensajeEsperado": "debe tener la forma nombre@dominio.es"
+        },
+        {
+            "id": "EM05",
+            "campo": "email",
+            "clase": "validar-email",
+            "descripcion": "Espacios",
+            "valor": "usuario @dominio.es",
+            "atributos": {
+                "required": true
+            },
+            "mensajeEsperado": "debe tener la forma nombre@dominio.es"
+        },
+        {
+            "id": "EM06",
+            "campo": "email",
+            "clase": "validar-email",
+            "descripcion": "Sin dominio",
+            "valor": "usuario@.es",
+            "atributos": {
+                "required": true
+            },
+            "mensajeEsperado": "debe tener la forma nombre@dominio.es"
+        },
+        {
+            "id": "EM07",
+            "campo": "email",
+            "clase": "validar-email",
+            "descripcion": "Doble arroba",
+            "valor": "usuario@@dominio.es",
+            "atributos": {
+                "required": true
+            },
+            "mensajeEsperado": "debe tener la forma nombre@dominio.es"
+        },
+        {
+            "id": "EM08",
+            "campo": "email",
+            "clase": "validar-email",
+            "descripcion": "Solo texto",
+            "valor": "hola",
+            "atributos": {
+                "required": true
+            },
+            "mensajeEsperado": "debe tener la forma nombre@dominio.es"
+        },
+        {
+            "id": "EQ01",
+            "campo": "email2",
+            "clase": "validar-igual",
+            "descripcion": "Repetir email vacío",
+            "valor": "",
+            "atributos": {
+                "required": true,
+                "data-igual": "email"
+            },
+            "mensajeEsperado": "campo obligatorio",
+            "contexto": {
+                "email": "alumno@curso.es"
+            }
+        },
+        {
+            "id": "EQ02",
+            "campo": "email2",
+            "clase": "validar-igual",
+            "descripcion": "Email distinto",
+            "valor": "otro@curso.es",
+            "atributos": {
+                "required": true,
+                "data-igual": "email"
+            },
+            "mensajeEsperado": "no coincide con el campo email",
+            "contexto": {
+                "email": "alumno@curso.es"
+            }
+        },
+        {
+            "id": "EQ03",
+            "campo": "email2",
+            "clase": "validar-igual",
+            "descripcion": "Mayúsculas distintas",
+            "valor": "Alumno@curso.es",
+            "atributos": {
+                "required": true,
+                "data-igual": "email"
+            },
+            "mensajeEsperado": "no coincide con el campo email",
+            "contexto": {
+                "email": "alumno@curso.es"
+            }
+        },
+        {
+            "id": "EQ04",
+            "campo": "email2",
+            "clase": "validar-igual",
+            "descripcion": "Espacio extra no: trim hace igual - use different",
+            "valor": "alumno@curso.com",
+            "atributos": {
+                "required": true,
+                "data-igual": "email"
+            },
+            "mensajeEsperado": "no coincide con el campo email",
+            "contexto": {
+                "email": "alumno@curso.es"
+            }
+        },
+        {
+            "id": "CP01",
+            "campo": "cp",
+            "clase": "validar-cp",
+            "descripcion": "CP vacío",
+            "valor": "",
+            "atributos": {
+                "required": true,
+                "minLength": 5,
+                "maxLength": 5
+            },
+            "mensajeEsperado": "campo obligatorio"
+        },
+        {
+            "id": "CP02",
+            "campo": "cp",
+            "clase": "validar-cp",
+            "descripcion": "4 dígitos",
+            "valor": "2800",
+            "atributos": {
+                "required": true,
+                "minLength": 5,
+                "maxLength": 5
+            },
+            "mensajeEsperado": "debe tener 5 caracteres"
+        },
+        {
+            "id": "CP03",
+            "campo": "cp",
+            "clase": "validar-cp",
+            "descripcion": "Provincia 53",
+            "valor": "53001",
+            "atributos": {
+                "required": true,
+                "minLength": 5,
+                "maxLength": 5
+            },
+            "mensajeEsperado": "debe tener 5 dígitos y empezar por 01 a 52"
+        },
+        {
+            "id": "CP04",
+            "campo": "cp",
+            "clase": "validar-cp",
+            "descripcion": "Letras",
+            "valor": "28ABC",
+            "atributos": {
+                "required": true,
+                "minLength": 5,
+                "maxLength": 5
+            },
+            "mensajeEsperado": "debe tener 5 dígitos y empezar por 01 a 52"
+        },
+        {
+            "id": "CP05",
+            "campo": "cp",
+            "clase": "validar-cp",
+            "descripcion": "CP 00xxx",
+            "valor": "00123",
+            "atributos": {
+                "required": true,
+                "minLength": 5,
+                "maxLength": 5
+            },
+            "mensajeEsperado": "debe tener 5 dígitos y empezar por 01 a 52"
+        },
+        {
+            "id": "CP06",
+            "campo": "cp",
+            "clase": "validar-cp",
+            "descripcion": "CP 99xxx",
+            "valor": "99001",
+            "atributos": {
+                "required": true,
+                "minLength": 5,
+                "maxLength": 5
+            },
+            "mensajeEsperado": "debe tener 5 dígitos y empezar por 01 a 52"
+        },
+        {
+            "id": "CP07",
+            "campo": "cp",
+            "clase": "validar-cp",
+            "descripcion": "6 dígitos",
+            "valor": "280130",
+            "atributos": {
+                "required": true,
+                "minLength": 5,
+                "maxLength": 5
+            },
+            "mensajeEsperado": "debe tener 5 caracteres"
+        },
+        {
+            "id": "CP08",
+            "campo": "cp",
+            "clase": "validar-cp",
+            "descripcion": "Con espacio",
+            "valor": "28 013",
+            "atributos": {
+                "required": true,
+                "minLength": 5,
+                "maxLength": 5
+            },
+            "mensajeEsperado": "debe tener 5 caracteres"
+        },
+        {
+            "id": "PW01",
+            "campo": "password",
+            "clase": "validar-password",
+            "descripcion": "Password vacío",
+            "valor": "",
+            "atributos": {
+                "required": true,
+                "minLength": 8,
+                "maxLength": 64
+            },
+            "mensajeEsperado": "campo obligatorio"
+        },
+        {
+            "id": "PW02",
+            "campo": "password",
+            "clase": "validar-password",
+            "descripcion": "Corta",
+            "valor": "Ab1!",
+            "atributos": {
+                "required": true,
+                "minLength": 8,
+                "maxLength": 64
+            },
+            "mensajeEsperado": "debe tener entre 8 y 64 caracteres"
+        },
+        {
+            "id": "PW03",
+            "campo": "password",
+            "clase": "validar-password",
+            "descripcion": "Sin mayúscula",
+            "valor": "abcdefg1!",
+            "atributos": {
+                "required": true,
+                "minLength": 8,
+                "maxLength": 64
+            },
+            "mensajeEsperado": "El campo debe tener, al menos, una letra mayúscula"
+        },
+        {
+            "id": "PW04",
+            "campo": "password",
+            "clase": "validar-password",
+            "descripcion": "Sin minúscula",
+            "valor": "ABCDEFG1!",
+            "atributos": {
+                "required": true,
+                "minLength": 8,
+                "maxLength": 64
+            },
+            "mensajeEsperado": "El campo debe tener, al menos, una letra minúscula"
+        },
+        {
+            "id": "PW05",
+            "campo": "password",
+            "clase": "validar-password",
+            "descripcion": "Sin número",
+            "valor": "Abcdefg!",
+            "atributos": {
+                "required": true,
+                "minLength": 8,
+                "maxLength": 64
+            },
+            "mensajeEsperado": "El campo debe tener, al menos, un número"
+        },
+        {
+            "id": "PW06",
+            "campo": "password",
+            "clase": "validar-password",
+            "descripcion": "Sin especial",
+            "valor": "Abcdefg1",
+            "atributos": {
+                "required": true,
+                "minLength": 8,
+                "maxLength": 64
+            },
+            "mensajeEsperado": "El campo debe tener, al menos, un carácter especial"
+        },
+        {
+            "id": "PW07",
+            "campo": "password",
+            "clase": "validar-password",
+            "descripcion": "Solo minúsculas largas",
+            "valor": "abcdefghij",
+            "atributos": {
+                "required": true,
+                "minLength": 8,
+                "maxLength": 64
+            },
+            "mensajeEsperado": "El campo debe tener, al menos, una letra mayúscula"
+        },
+        {
+            "id": "PW08",
+            "campo": "password",
+            "clase": "validar-password",
+            "descripcion": "7 chars casi válida",
+            "valor": "Abcdef1",
+            "atributos": {
+                "required": true,
+                "minLength": 8,
+                "maxLength": 64
+            },
+            "mensajeEsperado": "debe tener entre 8 y 64 caracteres"
+        },
+        {
+            "id": "PW09",
+            "campo": "password",
+            "clase": "validar-password",
+            "descripcion": "Espacios solo",
+            "valor": "        ",
+            "atributos": {
+                "required": true,
+                "minLength": 8,
+                "maxLength": 64
+            },
+            "mensajeEsperado": "campo obligatorio"
+        },
+        {
+            "id": "PQ01",
+            "campo": "password2",
+            "clase": "validar-igual",
+            "descripcion": "Repetir pass vacío",
+            "valor": "",
+            "atributos": {
+                "required": true,
+                "data-igual": "password"
+            },
+            "mensajeEsperado": "campo obligatorio",
+            "contexto": {
+                "password": "Abcdefg1!"
+            }
+        },
+        {
+            "id": "PQ02",
+            "campo": "password2",
+            "clase": "validar-igual",
+            "descripcion": "Pass distinta",
+            "valor": "OtraClave1!",
+            "atributos": {
+                "required": true,
+                "data-igual": "password"
+            },
+            "mensajeEsperado": "no coincide con el campo password",
+            "contexto": {
+                "password": "Abcdefg1!"
+            }
+        },
+        {
+            "id": "PQ03",
+            "campo": "password2",
+            "clase": "validar-igual",
+            "descripcion": "Casi igual",
+            "valor": "Abcdefg1",
+            "atributos": {
+                "required": true,
+                "data-igual": "password"
+            },
+            "mensajeEsperado": "no coincide con el campo password",
+            "contexto": {
+                "password": "Abcdefg1!"
+            }
+        }
+    ],
+    "casosPositivosControl": [
+        {
+            "id": "OK-T",
+            "campo": "nombre",
+            "clase": "validar-texto",
+            "descripcion": "Control positivo nombre",
+            "valor": "María-José",
+            "atributos": {
+                "required": true,
+                "minLength": 2,
+                "maxLength": 50
+            },
+            "mensajeEsperado": ""
+        },
+        {
+            "id": "OK-D",
+            "campo": "dni",
+            "clase": "validar-dni",
+            "descripcion": "Control positivo DNI",
+            "valor": "12345678Z",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": ""
+        },
+        {
+            "id": "OK-TE",
+            "campo": "telefono",
+            "clase": "validar-telefono",
+            "descripcion": "Control positivo teléfono",
+            "valor": "612345678",
+            "atributos": {
+                "required": true,
+                "minLength": 9,
+                "maxLength": 9
+            },
+            "mensajeEsperado": ""
+        },
+        {
+            "id": "OK-EM",
+            "campo": "email",
+            "clase": "validar-email",
+            "descripcion": "Control positivo email",
+            "valor": "alumno@curso.es",
+            "atributos": {
+                "required": true
+            },
+            "mensajeEsperado": ""
+        },
+        {
+            "id": "OK-CP",
+            "campo": "cp",
+            "clase": "validar-cp",
+            "descripcion": "Control positivo CP",
+            "valor": "28013",
+            "atributos": {
+                "required": true,
+                "minLength": 5,
+                "maxLength": 5
+            },
+            "mensajeEsperado": ""
+        },
+        {
+            "id": "OK-PW",
+            "campo": "password",
+            "clase": "validar-password",
+            "descripcion": "Control positivo password",
+            "valor": "Abcdefg1!",
+            "atributos": {
+                "required": true,
+                "minLength": 8,
+                "maxLength": 64
+            },
+            "mensajeEsperado": ""
+        }
+    ]
+}

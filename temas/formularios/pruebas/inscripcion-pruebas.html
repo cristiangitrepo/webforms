@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Ejecutar batería de pruebas | Formulario de inscripción</title>
+        <style>
+            body {
+                font-family:
+                    system-ui,
+                    -apple-system,
+                    Segoe UI,
+                    Roboto,
+                    sans-serif;
+                max-width: 40rem;
+                margin: 2rem auto;
+                padding: 0 1rem;
+                line-height: 1.5;
+                color: #1f2937;
+            }
+            h1 {
+                font-size: 1.35rem;
+            }
+            code {
+                background: #f3f4f6;
+                padding: 0.1rem 0.35rem;
+                border-radius: 4px;
+            }
+            button {
+                background: #1d4ed8;
+                color: #fff;
+                border: none;
+                border-radius: 8px;
+                padding: 0.65rem 1.1rem;
+                font-weight: 600;
+                font-size: 1rem;
+                cursor: pointer;
+            }
+            button:disabled {
+                opacity: 0.6;
+                cursor: wait;
+            }
+            #estado-bateria {
+                margin-top: 1rem;
+                padding: 0.75rem 1rem;
+                background: #eff6ff;
+                border: 1px solid #bfdbfe;
+                border-radius: 8px;
+            }
+            .nota {
+                margin-top: 1.5rem;
+                font-size: 0.9rem;
+                color: #4b5563;
+                background: #f9fafb;
+                border: 1px solid #e5e7eb;
+                border-radius: 8px;
+                padding: 0.85rem 1rem;
+            }
+            ul {
+                padding-left: 1.2rem;
+            }
+            a {
+                color: #1d4ed8;
+            }
+        </style>
+    </head>
+    <body data-auto-run="false">
+        <h1>Batería de pruebas de validación</h1>
+        <p>
+            Carga
+            <code>bateria-pruebas-erroneos.json</code>
+            , ejecuta cada caso con los mismos módulos
+            <code>validar*.js</code>
+            del formulario y muestra el informe en
+            <code>pruebas/inscripcion-pruebas-informe.html</code>
+            .
+        </p>
+
+        <button type="button" id="btn-ejecutar">Ejecutar batería y ver informe</button>
+        <p id="estado-bateria">Pendiente de ejecución.</p>
+
+        <div class="nota">
+            <strong>Qué comprueba</strong>
+            <ul>
+                <li>
+                    Datos de entrada
+                    <em>erróneos</em>
+                    (y algunos controles positivos).
+                </li>
+                <li>
+                    Que el
+                    <strong>mensaje de error</strong>
+                    coincida exactamente con el del validador.
+                </li>
+                <li>Campos: nombre, apellidos, DNI/NIE, teléfono, email, email2, CP, password, password2.</li>
+            </ul>
+            <p>
+                El formulario real, si todo es válido, sigue yendo a
+                <code>pages/enviado.html</code>
+                . Esta página es solo para la batería de pruebas: no sustituye el flujo normal de inscripción.
+            </p>
+            <p>
+                Requiere los scripts de validación en
+                <code>assets/js/formularios/validar/</code>
+                (como en el proyecto publicado).
+            </p>
+        </div>
+
+        <script type="module">
+            import { iniciarYMostrar } from "../../../assets/js/formularios/inscripcion-pruebas.js";
+
+            const btn = document.getElementById("btn-ejecutar");
+            const estado = document.getElementById("estado-bateria");
+
+            btn.addEventListener("click", async function () {
+                btn.disabled = true;
+                estado.textContent = "Ejecutando…";
+                try {
+                    await iniciarYMostrar();
+                } catch (err) {
+                    estado.textContent = "Error: " + (err && err.message ? err.message : err);
+                    btn.disabled = false;
+                }
+            });
+        </script>
+    </body>
+</html>

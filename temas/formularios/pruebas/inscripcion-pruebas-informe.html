@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Informe de validación | Batería de pruebas</title>
+        <style>
+            :root {
+                --ok: #166534;
+                --ok-bg: #dcfce7;
+                --ko: #991b1b;
+                --ko-bg: #fee2e2;
+                --border: #e5e7eb;
+                --text: #1f2937;
+                --muted: #6b7280;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                font-family:
+                    system-ui,
+                    -apple-system,
+                    Segoe UI,
+                    Roboto,
+                    sans-serif;
+                margin: 0;
+                padding: 1.5rem;
+                color: var(--text);
+                background: #f9fafb;
+                line-height: 1.45;
+            }
+            main {
+                max-width: 1100px;
+                margin: 0 auto;
+                background: #fff;
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 1.5rem 1.75rem 2rem;
+                box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
+            }
+            h1 {
+                margin: 0 0 0.25rem;
+                font-size: 1.5rem;
+            }
+            .sub {
+                color: var(--muted);
+                margin: 0 0 1.25rem;
+                font-size: 0.95rem;
+            }
+            .resumen {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+                margin-bottom: 1.25rem;
+            }
+            .chip {
+                border-radius: 999px;
+                padding: 0.35rem 0.85rem;
+                font-weight: 600;
+                font-size: 0.9rem;
+                border: 1px solid var(--border);
+                background: #f3f4f6;
+            }
+            .chip.ok {
+                background: var(--ok-bg);
+                color: var(--ok);
+                border-color: #bbf7d0;
+            }
+            .chip.ko {
+                background: var(--ko-bg);
+                color: var(--ko);
+                border-color: #fecaca;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 0.9rem;
+            }
+            th,
+            td {
+                border-bottom: 1px solid var(--border);
+                padding: 0.65rem 0.5rem;
+                text-align: left;
+                vertical-align: top;
+            }
+            th {
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                color: var(--muted);
+                background: #f9fafb;
+                position: sticky;
+                top: 0;
+            }
+            tr.ok td:first-child {
+                box-shadow: inset 3px 0 0 var(--ok);
+            }
+            tr.ko td:first-child {
+                box-shadow: inset 3px 0 0 var(--ko);
+            }
+            .badge {
+                display: inline-block;
+                font-weight: 700;
+                font-size: 0.75rem;
+                padding: 0.15rem 0.45rem;
+                border-radius: 4px;
+            }
+            .badge.ok {
+                background: var(--ok-bg);
+                color: var(--ok);
+            }
+            .badge.ko {
+                background: var(--ko-bg);
+                color: var(--ko);
+            }
+            code {
+                font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+                font-size: 0.85em;
+                background: #f3f4f6;
+                padding: 0.1rem 0.35rem;
+                border-radius: 4px;
+                word-break: break-all;
+            }
+            .vacio {
+                color: var(--muted);
+                font-style: italic;
+            }
+            .acciones {
+                margin-top: 1.5rem;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+            a.boton,
+            button.boton {
+                display: inline-block;
+                text-decoration: none;
+                color: #fff;
+                background: #1d4ed8;
+                border: none;
+                border-radius: 8px;
+                padding: 0.55rem 1rem;
+                font-weight: 600;
+                cursor: pointer;
+                font-size: 0.95rem;
+            }
+            a.boton.secundario {
+                background: #374151;
+            }
+            .aviso {
+                background: #fff7ed;
+                border: 1px solid #fed7aa;
+                color: #9a3412;
+                padding: 0.85rem 1rem;
+                border-radius: 8px;
+                margin-bottom: 1rem;
+            }
+            .oculto {
+                display: none;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>Informe de errores de validación</h1>
+            <p class="sub">Resultado de la batería de pruebas sobre el formulario de inscripción.</p>
+
+            <div id="sin-datos" class="aviso oculto">
+                No hay informe en
+                <code>sessionStorage</code>
+                . Ejecuta primero
+                <a href="inscripcion-pruebas.html">ejecutar-bateria.html</a>
+                o pega un informe JSON abajo.
+            </div>
+
+            <div id="panel" class="oculto">
+                <div class="resumen" id="resumen"></div>
+                <div style="overflow-x: auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Estado</th>
+                                <th>Campo</th>
+                                <th>Valor introducido</th>
+                                <th>Mensaje esperado</th>
+                                <th>Mensaje obtenido</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="filas"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="acciones">
+                <a class="boton" href="inscripcion-pruebas.html">Volver a ejecutar la batería</a>
+                <a class="boton secundario" href="../inscripcion.html">Ir al formulario</a>
+                <button type="button" class="boton secundario" id="btn-limpiar">Limpiar informe</button>
+            </div>
+        </main>
+
+        <script>
+            function escapar(texto) {
+                return String(texto == null ? "" : texto)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            function celdaValor(valor) {
+                if (valor === "" || valor == null) {
+                    return '<span class="vacio">(vacío)</span>';
+                }
+                return "<code>" + escapar(valor) + "</code>";
+            }
+
+            function pintar(informe) {
+                const panel = document.getElementById("panel");
+                const sin = document.getElementById("sin-datos");
+                const resumen = document.getElementById("resumen");
+                const filas = document.getElementById("filas");
+
+                if (!informe || !Array.isArray(informe.resultados)) {
+                    sin.classList.remove("oculto");
+                    panel.classList.add("oculto");
+                    return;
+                }
+
+                sin.classList.add("oculto");
+                panel.classList.remove("oculto");
+
+                resumen.innerHTML =
+                    '<span class="chip">Total: ' +
+                    informe.total +
+                    "</span>" +
+                    '<span class="chip ok">OK: ' +
+                    informe.aciertos +
+                    "</span>" +
+                    '<span class="chip ko">KO: ' +
+                    informe.fallos +
+                    "</span>" +
+                    (informe.generado ? '<span class="chip">Generado: ' + escapar(informe.generado) + "</span>" : "");
+
+                filas.innerHTML = informe.resultados
+                    .map(function (r) {
+                        const clase = r.ok ? "ok" : "ko";
+                        const badge = r.ok ? '<span class="badge ok">OK</span>' : '<span class="badge ko">KO</span>';
+                        const extra = r.errorEjecucion
+                            ? "<br><small>Error de ejecución: " + escapar(r.errorEjecucion) + "</small>"
+                            : "";
+                        return (
+                            '<tr class="' +
+                            clase +
+                            '">' +
+                            "<td><code>" +
+                            escapar(r.id) +
+                            "</code></td>" +
+                            "<td>" +
+                            badge +
+                            extra +
+                            "</td>" +
+                            "<td><code>" +
+                            escapar(r.campo) +
+                            "</code><br><small>" +
+                            escapar(r.clase) +
+                            "</small></td>" +
+                            "<td>" +
+                            celdaValor(r.valor) +
+                            "</td>" +
+                            "<td>" +
+                            (r.mensajeEsperado === ""
+                                ? '<span class="vacio">(sin error)</span>'
+                                : escapar(r.mensajeEsperado)) +
+                            "</td>" +
+                            "<td>" +
+                            (r.mensajeObtenido === ""
+                                ? '<span class="vacio">(sin error)</span>'
+                                : escapar(r.mensajeObtenido)) +
+                            "</td>" +
+                            "<td>" +
+                            escapar(r.descripcion || "") +
+                            "</td>" +
+                            "</tr>"
+                        );
+                    })
+                    .join("");
+            }
+
+            const crudo = sessionStorage.getItem("informeValidacion");
+            if (crudo) {
+                try {
+                    pintar(JSON.parse(crudo));
+                } catch (e) {
+                    document.getElementById("sin-datos").classList.remove("oculto");
+                    document.getElementById("sin-datos").textContent =
+                        "El informe guardado no es JSON válido: " + e.message;
+                }
+            } else {
+                document.getElementById("sin-datos").classList.remove("oculto");
+            }
+
+            document.getElementById("btn-limpiar").addEventListener("click", function () {
+                sessionStorage.removeItem("informeValidacion");
+                location.reload();
+            });
+        </script>
+    </body>
+</html>
