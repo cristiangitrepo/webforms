@@ -10,9 +10,7 @@
         <!-- Indéxame NO y sígueme NO -->
         <meta name="robots" content="noIndex, noFollow" />
         <!-- Breve descripción del sitio que se verá en los resultados de búsqueda -->
-        <meta
-            name="description"
-            content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110).  UF1306.- Efectos especiales en páginas web" />
+        <meta name="description" content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110).  UF1306.- Efectos especiales en páginas web" />
 
         <!-- Favicon -->
         <link rel="icon" type="image/svg+xml" href="../../assets/svg/logoCuadrado.svg" />
@@ -25,9 +23,7 @@
         <!-- Google Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-            rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
 
         <!-- Ruta a nuestras hojas de estilos -->
         <link rel="stylesheet" href="../../assets/css/visibilidad.css" />
@@ -46,31 +42,145 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.css" />
 
         <style>
+            /* Paralaje 3D con Atropos. Cargar después de images.css y atropos.min.css */
             .my-atropos {
-                /* width: min(100%, 500px); */
+                /* width: min(100%, 700px); */
                 aspect-ratio: 16 / 9;
                 margin-inline: auto;
+
+                /* Común a todas las capas */
+                & .img-before {
+                    position: absolute;
+                    margin: 0;
+                    aspect-ratio: 1;
+                    background-color: transparent;
+
+                    &::before {
+                        background-image: var(--imagen);
+                        background-size: var(--ajuste, contain);
+                        /* background-repeat: repeat-x; */
+                    }
+                }
+
+                /* Galaxia: sobresale un 6 % para no dejar huecos al moverse */
+                & .atropos-0 {
+                    --imagen: url("../../assets/img/atropos/atropos-mountains-1.png");
+                    --ajuste: cover;
+                    inset: -6%;
+                    aspect-ratio: auto;
+                }
+
+                /* Planeta con anillos */
+                & .atropos-1 {
+                    --imagen: url("../../assets/img/atropos/atropos-mountains-2.png");
+                    width: 100%;
+                    aspect-ratio: 16 / 9;
+                    top: 0;
+                    left: 0;
+                }
+
+                /* Planeta rojo */
+                & .atropos-2 {
+                    --imagen: url("../../assets/img/atropos/atropos-mountains-3.png");
+                    width: 100%;
+                    top: 0;
+                    left: 0;
+                }
+
+                /* Planeta azul */
+                & .atropos-3 {
+                    --imagen: url("../../assets/img/atropos/atropos-mountains-4.png");
+                    width: 100%;
+                    top: 0;
+                    left: 0;
+                }
+
+                & figcaption {
+                    position: absolute;
+                    left: 12%;
+                    bottom: 14%;
+                    color: white;
+                    font-size: clamp(1.25rem, 4vw, 2.25rem);
+                    font-weight: 700;
+                    text-shadow: 0 2px 8px rgb(0 0 0 / 0.8);
+                }
             }
 
-            .my-atropos .atropos-0 {
-                display: block;
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
-            .my-atropos .figura {
-                position: absolute;
-                left: 30%;
-                bottom: 10%;
-                width: 40%;
-            }
+            /* Cuadrícula tipo Codrops: celdas cuadradas, sin huecos y en damero */
+            .tympanus-js {
+                & ul {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    gap: 0;
+                    margin: 0;
+                    padding: 0;
+                    list-style: none;
+                }
 
-            .my-atropos .titulo {
-                position: absolute;
-                inset: 10% 0 auto;
-                margin: 0;
-                text-align: center;
-                color: white;
+                & li {
+                    --fondo: #12161e;
+                    --texto: white;
+
+                    display: grid;
+                    /* minmax(0, 1fr): el contenido no puede ensanchar la celda */
+                    grid-template-columns: minmax(0, 1fr);
+                    place-self: stretch;
+                    box-sizing: border-box;
+                    aspect-ratio: 1;
+                    margin: 0;
+                    background-color: var(--fondo);
+                    color: var(--texto);
+                }
+
+                /* Segunda celda de texto, en claro */
+                & li:nth-child(4n + 3) {
+                    --fondo: #efe9dd;
+                    --texto: #12161e;
+                }
+
+                /* Celdas de texto */
+                & li > span {
+                    padding: 16%;
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                    line-height: 1.25;
+                }
+
+                /* Celdas de imagen: la figura llena la celda y hover-effect mide su tamaño */
+                & .hover-js {
+                    position: relative;
+                    overflow: hidden;
+                    margin: 0;
+
+                    /* El <canvas> lo añade hover-effect */
+                    & canvas {
+                        position: absolute;
+                        inset: 0;
+                    }
+
+                    /* Título encima de la foto, con un velo oscuro para que se lea */
+                    & figcaption {
+                        position: absolute;
+                        inset: 0;
+                        z-index: 1;
+                        box-sizing: border-box;
+                        margin: 0;
+                        padding: 16%;
+                        background-color: rgb(0 0 0 / 0.35);
+                        color: white;
+                        font-size: clamp(2rem, 5vw, 4rem);
+                        font-weight: 700;
+                        line-height: 1;
+                        text-align: left;
+                    }
+                }
+
+                /* Dos columnas: foto | texto / texto | foto */
+                @media (width >= 48rem) {
+                    & ul {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+                }
             }
         </style>
 
@@ -117,24 +227,40 @@
                             <div class="atropos-rotate">
                                 <!-- inner container (required) -->
                                 <div class="atropos-inner">
-                                    <!-- put your custom content here -->
-                                    <figure class="atropos-0 img-before"></figure>
-                                    <img
-                                        src="../../assets/img/libertad-large.webp"
-                                        alt="fondo"
-                                        alt="Lo que sea"
-                                        class="fondo"
-                                        data-atropos-offset="5" />
-                                    <img
-                                        src="../../assets/svg/logo.svg"
-                                        alt=""
-                                        class="figura"
-                                        data-atropos-offset="30" />
+                                    <figure class="img-before atropos-0" data-atropos-offset="-5">
+                                        <figcaption data-atropos-offset="15">La Vía Láctea</figcaption>
+                                    </figure>
+
+                                    <figure class="img-before atropos-1" data-atropos-offset="6"></figure>
+                                    <figure class="img-before atropos-2" data-atropos-offset="10"></figure>
+                                    <figure class="img-before atropos-3" data-atropos-offset="18"></figure>
                                     <p class="titulo" data-atropos-offset="15">Efecto Atropos</p>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </article>
+
+                <article class="tympanus-js">
+                    <h3>Efecto de desplazamiento al Hover</h3>
+                    <ul>
+                        <li>
+                            <figure class="hover-js distorsion-1">
+                                <figcaption>Figcaption 1</figcaption>
+                            </figure>
+                        </li>
+                        <li>
+                            <span>Esto es un texto</span>
+                        </li>
+                        <li>
+                            <span>Esto es otro texto</span>
+                        </li>
+                        <li>
+                            <figure class="hover-js distorsion-2">
+                                <figcaption>Figcaption 2</figcaption>
+                            </figure>
+                        </li>
+                    </ul>
                 </article>
 
                 <article class="galeria-flex">
@@ -209,5 +335,10 @@
         <script type="module" src="../../assets/js/formularios/inscripcion.js"></script>
         <!-- marioValidaciones: borrando esta línea, el juego desaparece -->
         <!-- <script type="module" src="../../assets/js/formularios/marioValidaciones/marioValidaciones.js"></script> -->
+        <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/hover-effect@1/dist/hover-effect.umd.js"></script>
+
+        <script type="module" src="../../assets/js/effects/tympanus.js"></script>
     </body>
 </html>
