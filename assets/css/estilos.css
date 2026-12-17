@@ -204,6 +204,7 @@ body {
         }
 
         & main > article,
+        & main > section > section,
         & main > section > article {
             width: calc(100% - var(--padding-body-m) * 2);
             margin: 0 auto;
@@ -229,6 +230,7 @@ body {
         }
 
         & main > article,
+        & main > section > section,
         & main > section > article {
             width: calc(100% - var(--padding-body-l) * 2);
             margin: 0 auto;

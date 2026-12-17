@@ -20,11 +20,16 @@ const calcularProporcion = async (ruta) => {
 
 const crearEfecto = async (selector, image1, image2, displacementImage) => {
     const parent = document.querySelector(selector);
+    const imagesRatio = await calcularProporcion(image1);
+
+    // La figura toma la forma de la foto (CSS usa ancho / alto).
+    // Antes de crear el efecto, que mide la figura
+    parent.style.setProperty("--proporcion", 1 / imagesRatio);
 
     new hoverEffect({
         parent,
         intensity: 0.3,
-        imagesRatio: await calcularProporcion(image1),
+        imagesRatio,
         image1,
         image2,
         displacementImage,
