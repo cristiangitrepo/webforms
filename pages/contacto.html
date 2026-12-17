@@ -12,10 +12,16 @@
         <!-- Breve descripción del sitio que se verá en los resultados de búsqueda -->
         <meta name="description" content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110). Unidad Formativa UF1304, Elaboración de Plantillas y formularios" />
 
+        <!-- Favicon -->
+        <link rel="icon" type="image/svg+xml" href="../../assets/svg/logoCuadrado.svg" />
+
         <!-- Utilícese una hoja de estilos Normalize -->
         <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css" />
 
         <!-- Hojas de estilos de terceros -->
+
+        <!-- Font Awesome (iconos) -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
 
         <!-- Google Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,7 +39,7 @@
 
         <link rel="stylesheet" href="../assets/css/typografia.css" />
         <link rel="stylesheet" href="../assets/css/menu.css" />
-        <link rel="stylesheet" href="../assets/css/formularios.css" />
+        <link rel="stylesheet" href="../assets/css/contacto.css" />
         <link rel="stylesheet" href="../../assets/css/footer.css" />
         <link rel="stylesheet" href="../assets/css/estilos.css" />
 
@@ -46,7 +52,7 @@
         <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
 
         <main class="agua">
-            <section>
+            <section class="contacto">
                 <header class="img-before portada">
                     <h2>Contacta con nosotros</h2>
                 </header>
@@ -57,36 +63,25 @@
                             <legend>Datos Personales</legend>
                             <ul>
                                 <li>
-                                    <label for="name">Nombre</label>
-                                    <input type="text" name="name" id="name" placeholder="Tu nombre" required />
+                                    <label for="nombre">Nombre</label>
+                                    <input type="text" name="nombre" id="nombre" class="validar-texto" minlength="2" maxlength="50" autocomplete="given-name" placeholder="Tu nombre" required />
                                 </li>
                                 <li>
-                                    <label for="email">E-mail</label>
-                                    <input type="email" name="email" id="email" placeholder="Correo electrónico" required />
+                                    <label for="email">Correo electrónico</label>
+                                    <input type="email" name="email" id="email" class="validar-email" autocomplete="email" placeholder="Correo de respuesta" required />
                                 </li>
                                 <li>
-                                    <label for="tfno">Teléfono</label>
-                                    <input type="tel" name="tfno" id="tfno" placeholder="Teléfono" />
+                                    <label for="asunto">Asunto</label>
+                                    <input type="text" name="asunto" id="asunto" class="validar-asunt" minlength="5" maxlength="25" placeholder="Título del mensaje" required />
                                 </li>
+
                                 <li>
-                                    <label for="edad">Edad</label>
-                                    <input type="number" name="edad" id="edad" placeholder="Tu edad" />
-                                </li>
-                                <li>
-                                    <input type="radio" name="coche" id="coche-si" value="Si" />
-                                    <label for="coche-si">Coche propio Si</label>
-                                </li>
-                                <li>
-                                    <input type="radio" name="coche" id="coche-no" value="No" />
-                                    <label for="coche-no">Coche propio No</label>
+                                    <label for="mensaje">Tu mensaje</label>
+                                    <textarea name="menaje" id="mensaje" cols="30" rows="5" placeholder="Escribe tu mensaje aquí" required></textarea>
                                 </li>
                                 <li>
                                     <input type="checkbox" name="acepto" id="acepto" required />
                                     <label for="acepto">Acepto el tratamiento de mis datos personales</label>
-                                </li>
-                                <li>
-                                    <label for="mensaje">Tu mensaje</label>
-                                    <textarea name="menaje" id="mensaje" cols="30" rows="5" placeholder="Escribe tu mensaje aquí" required></textarea>
                                 </li>
                             </ul>
                         </fieldset>
@@ -100,6 +95,61 @@
                             </li>
                         </ul>
                     </form>
+                </article>
+
+                <article>
+                    <h3>Otras formas de contactar</h3>
+                    <p class="slogan">Estamos encantados de atender tus dudas y consultas.</p>
+
+                    <nav class="vias-contacto" aria-label="Formas de contactar">
+                        <ul>
+                            <li>
+                                <a href="mailto:info@example.com">
+                                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                                    <span><strong>Correo electrónico</strong> info@example.com</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="tel:+34900000001">
+                                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                                    <span><strong>Teléfono 1</strong> 900 000 001</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="tel:+34900000002">
+                                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                                    <span><strong>Teléfono 2</strong> 900 000 002</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://wa.me/34600000000" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                    <span><strong>WhatsApp de empresa</strong> 600 000 000</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://maps.app.goo.gl/h56DA4MN9ntMHQgg6" target="_blank" rel="noopener">
+                                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                    <span><strong>Dirección</strong> Rúa Angelo Colocci, 25, 27003 Lugo</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </article>
+
+                <article class="mapa">
+                    <h3>Dónde estamos</h3>
+                    <p>ForEmprego. Rúa Angelo Colocci, 25, 27003 Lugo</p>
+
+                    <!-- Google Maps: Compartir > Insertar un mapa -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2916.681974550351!2d-7.5702572!3d43.0270807!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd31ce58db9d9f7b%3A0xced19d8f9f8b732e!2sForEmprego!5e0!3m2!1ses!2ses!4v1797504668604!5m2!1ses!2ses" title="Mapa de Google con la ubicación de ForEmprego" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+                    <!-- Sin JavaScript: imagen estática que enlaza al mapa -->
+                    <noscript>
+                        <a href="https://maps.app.goo.gl/h56DA4MN9ntMHQgg6" class="mapa-estatico no-border" target="_blank" rel="noopener" aria-label="Ver en Google Maps la ubicación de ForEmprego, Rúa Angelo Colocci, 25, Lugo">
+                            <figure class="img-before mapa-estatico"></figure>
+                        </a>
+                    </noscript>
                 </article>
             </section>
         </main>
