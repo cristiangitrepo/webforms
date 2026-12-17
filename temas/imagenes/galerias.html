@@ -49,90 +49,7 @@
 
         <!-- Atropos -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.css" />
-
-        <style>
-            /* Paralaje 3D con Atropos. Cargar después de images.css y atropos.min.css */
-            .my-atropos {
-                /* width: min(100%, 700px); */
-                aspect-ratio: 16 / 9;
-                margin-inline: auto;
-
-                /* Común a todas las capas */
-                & .img-before {
-                    position: absolute;
-                    margin: 0;
-                    aspect-ratio: 1;
-                    background-color: transparent;
-
-                    &::before {
-                        background-image: var(--imagen);
-                        background-size: var(--ajuste, contain);
-                        /* background-repeat: repeat-x; */
-                    }
-                }
-
-                /* Galaxia: sobresale un 6 % para no dejar huecos al moverse */
-                & .atropos-0 {
-                    --imagen: url("../../assets/img/atropos/atropos-mountains-1.png");
-                    --ajuste: cover;
-                    inset: -6%;
-                    aspect-ratio: auto;
-                }
-
-                /* Planeta con anillos */
-                & .atropos-1 {
-                    --imagen: url("../../assets/img/atropos/atropos-mountains-2.png");
-                    width: 100%;
-                    aspect-ratio: 16 / 9;
-                    top: 0;
-                    left: 0;
-                }
-
-                /* Planeta rojo */
-                & .atropos-2 {
-                    --imagen: url("../../assets/img/atropos/atropos-mountains-3.png");
-                    width: 100%;
-                    top: 0;
-                    left: 0;
-                }
-
-                /* Planeta azul */
-                & .atropos-3 {
-                    --imagen: url("../../assets/img/atropos/atropos-mountains-4.png");
-                    width: 100%;
-                    top: 0;
-                    left: 0;
-                }
-
-                & figcaption {
-                    position: absolute;
-                    left: 12%;
-                    bottom: 14%;
-                    color: white;
-                    font-size: clamp(1.25rem, 4vw, 2.25rem);
-                    font-weight: 700;
-                    text-shadow: 0 2px 8px rgb(0 0 0 / 0.8);
-                }
-            }
-        </style>
-
-        <script type="module">
-            import Atropos from "https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.mjs";
-
-            document.querySelectorAll(".mi-atropos").forEach((el) => {
-                Atropos({ el, activeOffset: 40, rotateTouch: "scroll-y" });
-            });
-        </script>
-
-        <script type="module">
-            import Atropos from "https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.mjs";
-
-            Atropos({
-                el: ".my-atropos",
-                activeOffset: 40,
-                rotateTouch: "scroll-y",
-            });
-        </script>
+        <link rel="stylesheet" href="../../assets/css/effects/atropos.css" />
 
         <!-- Título de la pestaña del navegador -->
         <title>Efectos con imágenes | UF1306</title>
@@ -149,7 +66,7 @@
                 </header>
 
                 <article class="atropos">
-                    <h3 class="">Paralaje 3D por capas al pasar el ratón o el dedo</h3>
+                    <h3 class="">Paralaje 3D por capas</h3>
 
                     <!-- main Atropos container (required), add your custom class here -->
                     <div class="atropos my-atropos">
@@ -160,13 +77,13 @@
                                 <!-- inner container (required) -->
                                 <div class="atropos-inner">
                                     <figure class="img-before atropos-0" data-atropos-offset="-5">
-                                        <figcaption data-atropos-offset="15">La Vía Láctea</figcaption>
+                                        <figcaption data-atropos-offset="15">Winter is Coming</figcaption>
                                     </figure>
 
                                     <figure class="img-before atropos-1" data-atropos-offset="6"></figure>
                                     <figure class="img-before atropos-2" data-atropos-offset="10"></figure>
                                     <figure class="img-before atropos-3" data-atropos-offset="18"></figure>
-                                    <p class="titulo" data-atropos-offset="15">Efecto Atropos</p>
+                                    <!-- <p class="titulo" data-atropos-offset="15">Efecto Atropos</p> -->
                                 </div>
                             </div>
                         </div>
