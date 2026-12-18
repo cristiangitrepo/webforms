@@ -1,0 +1,24 @@
+{
+  "name": "webforms",
+  "version": "1.0.0",
+  "description": "Véase en: https://webusable.github.io/web",
+  "main": "index.js",
+  "scripts": {
+    "webp": "sharp -i \"assets/img/portadas/*\" -o \"assets/img/portadas/{name}.webp\" -f webp -q 85 --effort 6"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cristiangitrepo/webforms.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/cristiangitrepo/webforms/issues"
+  },
+  "homepage": "https://github.com/cristiangitrepo/webforms#readme",
+  "devDependencies": {
+    "sharp-cli": "^6.1.1"
+  }
+}

@@ -1,2 +1,3 @@
 # Ignorar configuración de usuario de VS Code
 .vscode/
+.node_modules/
